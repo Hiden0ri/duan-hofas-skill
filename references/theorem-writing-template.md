@@ -9,7 +9,7 @@
 1. **陈述内显式写明目标（用户审定铁律 `[D]` + >95% 原文主流 `[E]`）**：
    - 撰写或润色时，每一个 **`Theorem`、`Lemma`、`Proposition`、`Corollary`** 都必须在**陈述本身**直接写出它在文中的最终目的与控制/集合结论，严禁只写中间技术关系而把真正结论拆入引导句或 `Remark`。（注：段广仁极少数中文短命题如 `AAAS 2024` 命题 2 仅写 `$S=\hat S, F=\hat F$` 属原文特例 `[E]`，审查原文时不判错，但撰写新稿一律写完整自包含陈述。）
 2. **开头句式真实分布（纠正旧版仅以 `Suppose` 为唯一模板的偏差 `[E]`）**：
-   - 在全部 190 个 `Theorem` 中：**`Let ...` 开头占 121/190（63.7%，绝对主力）**，`Suppose that ...` 占 23/190（12.1%），直接主语陈述配 `if / if and only if` 占 14/190（7.4%），`For / Consider / Under` 占 12/190。2023–2026 年近期论文最地道的假设引入句式是 **`"Let Assumptions A1–A2 be met / satisfied, and let F_{0\sim n-1} \in \mathbb{R}^{r\times nr} be a matrix making \Phi(F_{0\sim n-1}) Hurwitz. Then ..."`**。
+   - 在全部 190 个 `Theorem` 中：**`Let ...` 开头占 121/190（63.7%，绝对主力）**，`Suppose that ...` 占 23/190（12.1%），直接主语陈述配 `if / if and only if` 占 14/190（7.4%），`For / Consider / Under` 占 12/190。最地道的假设与设计参数引入句式是 **`"Let Assumptions A1–A2 be met / satisfied, and let A_{0\sim n-1} \in \mathbb{R}^{r\times nr} be a matrix making \Phi(A_{0\sim n-1}) Hurwitz. Then ..."`**（单输入标量 $r=1$ 时用小写 $a_{0\sim n-1}\in\mathbb{R}^{1\times n}$；仅 `OD-FAS Part 1, 2, 4` 因开环模型已占用 $A_i(\cdot)$ 且无参数化矩阵 $F$ 时改写 $F_{0\sim n-1}$）。
 3. **控制器在定理中的两种合法呈现方式（纠正旧版强制要求内联展开的冲突 `[E]`）**：
    - 在含控制器的定理中，**引用前文已构造的编号控制律**（62 处，如 `Duan 2023` Theorem 1 `"is given by (30)"`、`OD-FAS Part 1` `"is given in the form of (13) with..."`）与**在定理内部直接展开控制律公式**（53 处，如 `Part III` Theorem 3.5、`OD-FAS Part 1` Theorem 2.1）几乎各占一半。判断准则：若前文小节已完成逐步推导并编号，定理内直接写 `is given by (x)` 避免重复；若定理独立给出控制律，则在定理内完整写出主式及辅助项。
 4. **分条标号随目标期刊统一 `[E]`**：190 个定理中有 **144 个（75.8%）** 使用分条结构；IEEE 期刊统一用 `1) ...; 2) ...; 3) ...`，Taylor & Francis（IJSS）与 SCIS 多用 `(1) ...; (2) ...; (3) ...`，单篇稿件内部严禁混用。
@@ -20,8 +20,8 @@
 
 ### 模板 T1：镇定 / 鲁棒 / 自适应 / 输出反馈控制器主定理（68/190）
 - **逻辑六要素顺序**：`受控系统与所满足假设` $\to$ `任意给定标量参数` $\to$ `满足 Hurwitz/谱裕度条件的设计矩阵` $\to$ `控制律（内联展开或引用编号 + 辅助矩阵）` $\to$ `闭环方程/收敛性质` $\to$ `明确的目标集合或性能指标`。
-- **子型 T1a（`Let` 开头 + 控制律内联/分块赋值，2023–2026 主流）`[E: OD-FAS Part 4, Theorem 4.1]`**：
-  > **Theorem X.** `Let Assumptions [...] be satisfied / met, and` $F_{0\sim n-1}\in\mathbb{R}^{r\times nr}$ `be a matrix making` $\Phi(F_{0\sim n-1})$ `Hurwitz. Then a [GUA / GUE] stabilizing [output feedback] controller for system (x) is given by / in the form of` [eq], `with` [gain definitions], `where` [auxiliary matrices]. `Furthermore, the corresponding closed-loop system is given by (...) with [...]`.
+- **子型 T1a（`Let` 开头 + 控制律内联/分块赋值，通用主流；OD-FAS 开环占用 $A_i$ 时将 $A_{0\sim n-1}$ 换为 $F_{0\sim n-1}$）`[E: Overview 2024; OD-FAS Part 4, Theorem 4.1]`**：
+  > **Theorem X.** `Let Assumptions [...] be satisfied / met, and` $A_{0\sim n-1}\in\mathbb{R}^{r\times nr}$ `be a matrix making` $\Phi(A_{0\sim n-1})$ `Hurwitz. Then a [GUA / GUE] stabilizing [output feedback] controller for system (x) is given by / in the form of` [eq], `with` [gain definitions], `where` [auxiliary matrices]. `Furthermore, the corresponding closed-loop system is given by (...) with [...]`.
 - **子型 T1b（`Suppose` 开头 + 鲁棒椭球收敛，经典六段式）`[E: IJSS Part III, Theorem 3.5]`**：
   > **Theorem X.** `Suppose that system (2) satisfies Assumption A1 and Condition 1. Let` $\mu$ `and` $\varepsilon$ `be two arbitrarily given positive numbers, and` $A_i\in\mathbb{R}^{r\times r},\ i=0,1,\ldots,n-1$, `be a set of matrices satisfying (9). Then, the following control law` $u = \cdots$, `with` $u_0(x^*) = \cdots$, `guarantees that the state` $x^{(0\sim n-1)}$ `converges globally into the following ellipsoidal belt-shaped region centred at` $(x^*)^{(0\sim n-1)}$`:` $\Theta_{\mu,\varepsilon} = \{\cdots\}$.
 
@@ -49,7 +49,7 @@
 ## 2. `Lemma`（引理）六大标准模板（`L1`–`L6`，共 79 例）`[E]`
 
 - **L1（矩阵谱裕度 / Lyapunov / 时变稳定引理，32/79）`[E: Part III Lemmas 3.1–3.2; OD-FAS Part 4 Lemmas 3.1, 5.1, 5.4]`**：
-  > `Let` $A\in\mathbb{R}^{n\times n}$ `satisfy` $\operatorname{Re}\lambda_i(A)\le -\gamma/2$ `[or be Hurwitz]. Then there exists a symmetric positive definite matrix` $P\in\mathbb{R}^{n\times n}$ `satisfying` $A^\top P + P A \le -\gamma P$.
+  > `Let` $A\in\mathbb{R}^{n\times n}$ `satisfy` $\operatorname{Re}\lambda_i(A)\le -\gamma/2$ `[or be Hurwitz]. Then there exists a symmetric positive definite matrix` $P\in\mathbb{R}^{n\times n}$ `satisfying` $A^{\mathrm{T}} P + P A \le -\gamma P$.
 - **L2（广义 Sylvester 方程 / 多项式互质 / 正交矩阵性质引理，12/79）`[E: Part VI Lemmas 3.1, 4.2; Duan & Zhou 2022 Lemma 4.4; OD-FAS Part 4 Lemma 8.1]`**：
   > `Suppose that` $(A,B)$ `is controllable, and let` $(N(s), D(s))$ `be right coprime ... Then the matrix` $\check N$ `defined in (21) is nonsingular.`
 - **L3（预测器 / 辅助系统轨迹恒等引理，2/79）`[E: SCIS Delay Part 2, Lemmas 1–2]`**：

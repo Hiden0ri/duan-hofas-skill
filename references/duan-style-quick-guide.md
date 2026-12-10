@@ -7,7 +7,7 @@ Use this file together with [duan-writing-corpus.md](duan-writing-corpus.md) by 
 Default review order:
 
 1. identify the model family;
-2. check Duan-first concepts, symbols, dimensions, and absence of index collisions;
+2. check Duan-first concepts, **highest priority of Duan's canonical paper symbols** (renaming external conflicting symbols rather than Duan's symbols), upright transpose `^{\mathrm{T}}`, parametric-design parameter symbols ($A_{0\sim n-1}$ for $r>1$, lowercase $a_{0\sim n-1}$ for $r=1$), dimensions, and absence of index collisions;
 3. check the boundary between the unnumbered `Notations:` paragraph and model-specific definitions;
 4. check that each paper-local shorthand follows the mathematical object on which it depends, and that controllers are constructed before closed-loop equations;
 5. check terminology (`the ith subsystem` in switched systems, $|\varphi_i|$ instead of invented `"score"`, `"state-space form"` instead of `"first-order form"`);
@@ -22,12 +22,12 @@ Default review order:
 
 | Purpose | Preferred form | Meaning |
 |---|---|---|
-| derivatives from order $i$ to $j$ | $x^{(i\sim j)}$ | $[(x^{(i)})^\top\ (x^{(i+1)})^\top\ \cdots\ (x^{(j)})^\top]^\top$ |
-| consecutive variables | $x_{i\sim j}$ | $[x_i^\top\ x_{i+1}^\top\ \cdots\ x_j^\top]^\top$ |
+| derivatives from order $i$ to $j$ | $x^{(i\sim j)}$ | $[(x^{(i)})^{\mathrm{T}}\ (x^{(i+1)})^{\mathrm{T}}\ \cdots\ (x^{(j)})^{\mathrm{T}}]^{\mathrm{T}}$ |
+| consecutive variables | $x_{i\sim j}$ | $[x_i^{\mathrm{T}}\ x_{i+1}^{\mathrm{T}}\ \cdots\ x_j^{\mathrm{T}}]^{\mathrm{T}}$ |
 | indexed family stack | $\left.x_k^{(0\sim\mu_k-1)}\right\rvert_{k=1\sim\eta}$ | stacks heterogeneous-order state blocks |
-| parameter row | $A_{0\sim n-1}$ | $[A_0\ A_1\ \cdots\ A_{n-1}]$ |
-| companion matrix | $\Phi(A_{0\sim n-1})$ | first-order realization of a high-order linear equation |
-| input injection | $B_c$ | normally $[0\ \cdots\ 0\ I_r]^\top$ |
+| parameter row ($r>1$ / $r=1$) | $A_{0\sim n-1}$ / $a_{0\sim n-1}$ | $[A_0\ A_1\ \cdots\ A_{n-1}]\in\mathbb R^{r\times nr}$ (or scalar $[a_0\ a_1\ \cdots\ a_{n-1}]\in\mathbb R^{1\times n}$ when $r=1$) |
+| companion matrix | $\Phi(A_{0\sim n-1})$ / $\Phi(a_{0\sim n-1})$ | state-space realization of a high-order linear equation |
+| input injection | $B_c$ | normally $[0\ \cdots\ 0\ I_r]^{\mathrm{T}}$ |
 
 Define the general convention $x^{(i\sim j)}$ in `Notations` before relying on it. This does not mean that a model-specific shorthand such as $X$ should also be defined there: introduce $X$ in the body after the relevant model has supplied its meaning, normally near first use. Do not alternate between an expanded stack and a newly invented state symbol without a reason.
 
@@ -36,7 +36,7 @@ Define the general convention $x^{(i\sim j)}$ in `Notations` before relying on i
 | Symbol | Use |
 |---|---|
 | $I_n$, $0_n$, $0_{m\times n}$ | identity, zero vector, zero matrix |
-| $A^{-1}$, $A^\top$, $A^H$ | inverse, transpose, conjugate transpose |
+| $A^{-1}$, $A^{\mathrm{T}}$, $A^{\mathrm{H}}$ | inverse, upright transpose (`^{\mathrm{T}}`, never `\top` or italic `^T`), conjugate transpose |
 | $\det A$, $\operatorname{rank}A$, $\operatorname{cond}A$ | determinant, rank, condition number |
 | $\lambda_i(A)$, $\lambda_{\min}(A)$, $\lambda_{\max}(A)$ | eigenvalue notation; min/max require the source's matrix conditions |
 | $\sigma_i(A)$, $\sigma_{\min}(A)$, $\sigma_{\max}(A)$ | singular values |
@@ -53,11 +53,11 @@ The 2026 monograph's front-matter notation list is the first authority for these
 | multi-order FAS | $\left.x_k^{(\mu_k)}\right\rvert_{k=1\sim\eta}=f(\cdot)+B(\cdot)u$ | $r_k$, $\mu_k$, $\eta$, $\kappa_0$ | single-order dimension $nr$ |
 | decoupled multi-order design | one parameter row $A_{k,0\sim\mu_k-1}$ for each $k$ | $\Phi(A_{k,0\sim\mu_k-1})$, $B_{ck}$ | coupled matrix $A_E$ |
 | coupled multi-order design | one overall stacked closed loop | $A_E$ | a claim of $\eta$ independent closed loops |
-| uncertain FAS | add $\Delta f$, $H^\top\theta$, disturbance, or perturbed input map exactly as the source does | $\rho$, $P$, $P_L$, adaptive/robust terms | symbols from another uncertainty model |
+| uncertain FAS | add $\Delta f$, $H^{\mathrm{T}}\theta$, disturbance, or perturbed input map exactly as the source does | $\rho$, $P$, $P_L$, adaptive/robust terms | symbols from another uncertainty model |
 | SUB-FAS | same local model, but inversion only on the feasible set | singular set, feasible set, substability, RoEA | global-FAS conclusions without trajectory feasibility |
 | strict-feedback conversion | retain the original cascade variables until the conversion is proved | transformation and recovered variables | declaring a HOFAS without the elimination chain |
 
-Source notation wins over this table. The table selects a family; it does not authorize reconstructing a formula from memory.
+Source notation wins over this table (**Duan's canonical paper symbols hold highest priority**: whenever an external or newly added symbol—switching, observer, Lyapunov/barrier function, disturbance, or external-literature symbol—collides with a Duan core/branch symbol, keep Duan's symbol unchanged and rename/decorate the external symbol). The table selects a family; it does not authorize reconstructing a formula from memory.
 
 ## 3. Definition and assumption templates
 
@@ -124,7 +124,7 @@ where ... , guarantees that ... .
 \end{theorem}
 ```
 
-The conclusion must name the controlled quantity, convergence type, domain of initial conditions, and exact set or performance bound. Across all 190 Theorems in the 32-paper + *Volume I* corpus, **`Let ...` openings (`63.7%`, e.g., `"Let Assumptions A1–A2 be met, and F_{0\sim n-1} be a matrix making \Phi(F_{0\sim n-1}) Hurwitz. Then..."`) and referencing a pre-constructed numbered controller (`is given by (30)`) are just as canonical as `Suppose that...` (`12.1%`) and inline controller displays**; see [theorem-writing-template.md](theorem-writing-template.md) (`T1–T6`, `L1–L6`, `P1–P5`, `C1–C4`) and [corpus-conflict-resolution.md](corpus-conflict-resolution.md). **Every Theorem, Lemma, Proposition, and Corollary must state its purpose explicitly inside its own statement** (never relegate the real goal—such as strict ROEA enlargement or Zeno exclusion—to a surrounding sentence or Remark).
+The conclusion must name the controlled quantity, convergence type, domain of initial conditions, and exact set or performance bound. Across all 190 Theorems in the 36-paper + *Volume I* corpus, **`Let ...` openings (`63.7%`, e.g., `"Let Assumptions A1–A2 be met, and A_{0\sim n-1} be a matrix making \Phi(A_{0\sim n-1}) Hurwitz. Then..."`—using lowercase $a_{0\sim n-1}$ when $r=1$, and $F_{0\sim n-1}$ only in OD-FAS papers where open-loop $A_i(\cdot)$ already occupies $A$) and referencing a pre-constructed numbered controller (`is given by (30)`) are just as canonical as `Suppose that...` (`12.1%`) and inline controller displays**; see [theorem-writing-template.md](theorem-writing-template.md) (`T1–T6`, `L1–L6`, `P1–P5`, `C1–C4`) and [corpus-conflict-resolution.md](corpus-conflict-resolution.md). **Every Theorem, Lemma, Proposition, and Corollary must state its purpose explicitly inside its own statement** (never relegate the real goal—such as strict ROEA enlargement or Zeno exclusion—to a surrounding sentence or Remark).
 
 ## 5. Proof organization
 
@@ -157,7 +157,7 @@ The proof is finished. / This completes the proof. / The proof is completed.
 ```
 
 - **Proof by contradiction (`Duan & Zhou 2022` Lemma 4.4 `[E]`)**: `"Suppose that [negation]. Then it follows from (x) that … Therefore, there exists … such that …, which means that [A]. On the other side, … implies that [not A]. This yields a contradiction. Thus [conclusion]. The proof is finished."` (Do not write `"We prove by contradiction"` or `"on the contrary"`.)
-- **High-order backstepping (`Part III` §4 / `Volume I` §9.2 `[E]`)**: Pre-compute $\tilde P_i(A_i^{0\sim m_i-1})$ $\to$ `The First Step` ($\tilde P_2 z_2^{(0\sim 1)} = x_2^{(0\sim 1)} - [\alpha_1^\top\ 0]^\top$, $\alpha_1$) $\to$ `The Second / k-th Step` ($\dot\alpha_{k-1} = h_{k-1} + \Delta h_{k-1}$, $\alpha_k$ with $+v_{k-1}$) $\to$ `The n-th Step` ($u$) $\to$ `The Conclusion` ($V=\sum V_i$ telescoping to $\dot V\le -\mu V+n\varepsilon$, ending with `"The above process clearly proves the following result."` before `Theorem`).
+- **High-order backstepping (`Part III` §4 / `Volume I` §9.2 `[E]`)**: Pre-compute $\tilde P_i(A_i^{0\sim m_i-1})$ $\to$ `The First Step` ($\tilde P_2 z_2^{(0\sim 1)} = x_2^{(0\sim 1)} - [\alpha_1^{\mathrm{T}}\ 0]^{\mathrm{T}}$, $\alpha_1$) $\to$ `The Second / k-th Step` ($\dot\alpha_{k-1} = h_{k-1} + \Delta h_{k-1}$, $\alpha_k$ with $+v_{k-1}$) $\to$ `The n-th Step` ($u$) $\to$ `The Conclusion` ($V=\sum V_i$ telescoping to $\dot V\le -\mu V+n\varepsilon$, ending with `"The above process clearly proves the following result."` before `Theorem`).
 - For a SUB-FAS, always prove full-time trajectory feasibility ($X(t)\in\mathcal F$ for all $t\ge 0$) in addition to closed-loop linear stability.
 
 ## 6. Verified high-frequency language
@@ -258,8 +258,8 @@ confusion arises. For any $x\in\mathbb R^r$,
 \begin{equation*}
 x^{(0\sim n-1)}=
 \begin{bmatrix}
-x^\top & \dot x^\top & \cdots & (x^{(n-1)})^\top
-\end{bmatrix}^{\top}.
+x^{\mathrm{T}} & \dot x^{\mathrm{T}} & \cdots & (x^{(n-1)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 \end{equation*}
 ```
 

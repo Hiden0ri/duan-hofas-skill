@@ -83,15 +83,15 @@
 
 - **输出空间可行集与全局/亚 OD-FAS**（`odfas_2026_part1` Def. 2.1 & `Convention C1`, p.4；`odfas_2026_part4` Def. 2.1, p.9）`[Formal Def. & Prose]`：
   - $\mathbb{F}=\{Y\mid\det B(Y,t)\neq 0\text{ [or }\infty\text{]},\ Y\in\mathbb{R}^{mq},\ t\ge 0\}$；
-- **动态输出反馈增广初值 RoEA**（`odfas_2026_part1` §4.2 Thm. 4.2 前正文及式 (91), p.14 `[Prose + Thm.]`）：因动态补偿器状态 $z(t)\in\mathbb{R}^\nu$ 共同决定输出轨迹，RoEA $\mathcal{R}$ 定义在增广初值 $[X_0^\top\ z_0^\top]^\top\in\mathbb{R}^{nr+\nu}$ 上。
+- **动态输出反馈增广初值 RoEA**（`odfas_2026_part1` §4.2 Thm. 4.2 前正文及式 (91), p.14 `[Prose + Thm.]`）：因动态补偿器状态 $z(t)\in\mathbb{R}^\nu$ 共同决定输出轨迹，RoEA $\mathcal{R}$ 定义在增广初值 $[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}}\in\mathbb{R}^{nr+\nu}$ 上。
 
 ---
 
 ## 8. 离散时间与时滞全驱/亚全驱系统（20 条）`[E]`
 
 - **离散前进步/后退步栈记号（严禁颠倒上下取整括号！）与可行轨迹集**（`ijss_2022_part10` §2.2–2.3 & Defs. 3.2–3.3, 4.1–4.3, 6.1, 7.1, 7.3；`tcyb_2024_overview` p.4 式 (7)–(9)）`[Formal Def. & Prose]`：
-  - **前进步算子（下取整括号 `floor`）**：$x^{\lfloor i\rfloor}(k)=x(k+i)$，$x^{\lfloor 0\sim n\rfloor}(k)=[x^\top(k+n),\dots,x^\top(k)]^\top$；
-  - **后退步算子（上取整括号 `ceiling`）**：$x^{\lceil i\rceil}(k)=x(k-i)$，$x^{\lceil 0\sim n\rceil}(k)=[x^\top(k),\dots,x^\top(k-n)]^\top$；
+  - **前进步算子（下取整括号 `floor`）**：$x^{\lfloor i\rfloor}(k)=x(k+i)$，$x^{\lfloor 0\sim n\rfloor}(k)=[x^{\mathrm{T}}(k+n),\dots,x^{\mathrm{T}}(k)]^{\mathrm{T}}$；
+  - **后退步算子（上取整括号 `ceiling`）**：$x^{\lceil i\rceil}(k)=x(k-i)$，$x^{\lceil 0\sim n\rceil}(k)=[x^{\mathrm{T}}(k),\dots,x^{\mathrm{T}}(k-n)]^{\mathrm{T}}$；
   - 在有界序列空间 $\mathbb{B}_{\mathbb{N}}^\kappa$（及输入扩展空间 $\mathbb{B}_{\mathbb{N}}^{\kappa+mr}$）上定义**可行轨迹（feasible trajectory）**与**奇异轨迹集**（注：`Part X` 第 7 节因定理共用序号，只有 `Defs. 7.1, 7.3`，`7.2` 为 `Theorem 7.2`）。
 - **离散时滞与连续状态时滞亚全驱定义**（`scis_2022_discdelay2` Defs. 1–4；`scis_2023_delay1` Defs. 1–8）`[Formal Def.]`。
 

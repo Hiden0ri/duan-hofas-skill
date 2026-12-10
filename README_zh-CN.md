@@ -8,7 +8,7 @@
 
 - **基于全集原文语料库的撰写与润色**（[duan-writing-corpus.md](references/duan-writing-corpus.md)、[duan-series-templates.md](references/duan-series-templates.md)）：从段广仁一作 **36 篇中英文 FAS 核心论文**（英文 32 篇 + 中文 4 篇，涵盖《自动化学报》`I–III`、《航空学报》、*IJSS* `Part I–X`、*SCIS* 时滞与广义链式系列、*JSSC* Brockett 双篇、*IEEE TCYB*、*UC-FAS* `Part I–III` 与最新 *OD-FAS* `Part 1, 2, 4`）及 2026 年专著 *Fully Actuated System Approach, Volume I*（513 页）中逐字提取 `[E]` 原句与专题结构范本；主动保留 Duan 标志性表达（如 `"the feasible set clearly has the following expression:"`、`"we construct the following controller:"`、`"is equivalent to the following state-space form:"`、`"The above result converts/reveals..."`），剔除 AI 味的 `"not X, but Y"` 防御性免责声明与空洞预告句。
 - **9 大物理背景算例库与一级/二级双层文献检索**（[physical-examples-and-advantages.md](references/physical-examples-and-advantages.md)、[backup-fas-library.md](references/backup-fas-library.md)）：系统汇集航天器、四旋翼/无人直升机/空中机械臂、机械臂与龙门平台、吊车/倒立摆/惯性轮摆、船舶/USV、移动机器人/Brockett/链式系统、柔性伺服/LSRM/直流微电网、主动悬架/气动机构与主动容错/脉冲 sub-FAS 等 **9 大物理对象**的原始动力学方程、HOFAS/sub-FAS/UC-FAS/OD-FAS 具体转化形式、仿真参数及各背景专属优势与工程边界 `[E]`；同时支持挂载本地 1,041 篇 0–5 分级 FAS 扩展文献库作为受控二级后备检索源。
-- **Duan 概念、术语与记号优先对齐**（[duan-style-quick-guide.md](references/duan-style-quick-guide.md)、[concepts-and-notation.md](references/concepts-and-notation.md)）：优先沿用段广仁既有概念与符号（奇异函数 $\varphi_0,\varphi_\infty,\varphi$、$|\varphi_i|$、奇异集/可行集 $\mathbb{S}/\mathcal{S}$ 与 $\mathbb{F}/\mathcal{F}$、亚稳定与亚镇定、ROEA/RoEA、初值 $X_0=x^{(0\sim n-1)}(0)$、引言末尾不编号 `equation*` 且只用 `=` 不用 `:=`/`\col` 的 `Notations:` 段），仅在段广仁无对应概念时于其框架之上引入新对象并显式标为 `[D]`；中文术语严格对齐《自动化学报》与《航空学报》，不生造中文译名。
+- **Duan 概念、术语与论文符号最高优先级对齐**（[duan-style-quick-guide.md](references/duan-style-quick-guide.md)、[concepts-and-notation.md](references/concepts-and-notation.md)、[symbol-dictionary.md](references/symbol-dictionary.md)）：确立 **Duan 论文符号最高优先级原则**（出现符号冲突时保留 Duan 原文符号不动，优先对外部冲突符号作改名或修饰定义）、全库实证统一正体转置 **`^{\mathrm{T}}`**（不用 `\top` 或斜体 `^T`）、参数化设计符号标准（$r>1$ 用 $A_{0\sim n-1}$，$r=1$ 单输入/标量通道严格用小写 $a_{0\sim n-1}$，与原文保持一致）、奇异函数 $\varphi_0,\varphi_\infty,\varphi$、$|\varphi_i|$、奇异集/可行集 $\mathbb{S}/\mathcal{S}$ 与 $\mathbb{F}/\mathcal{F}$、亚稳定与亚镇定、ROEA/RoEA、初值 $X_0=x^{(0\sim n-1)}(0)$、引言末尾不编号 `equation*` 且只用 `=` 不用 `:=`/`\col` 的 `Notations:` 段；仅在段广仁无对应概念时于其框架之上引入新对象并显式标为 `[D]`；中文术语严格对齐《自动化学报》与《航空学报》，不生造中文译名。
 - **严格的来源分层纪律（`[E]` / `[D]` / `[U]`）**（[model-definition-registry.md](references/model-definition-registry.md)）：严格区分段广仁原始定义/假设 `[E]`、本文新增推导或条件 `[D]` 与未核实项 `[U]`，绝不向段广仁原文强加未写出的光滑性或拓扑假设，也不把 `[D]`/`[U]` 归于段广仁名下。
 - **七大正式数学环境规范与“陈述内显式写明目标”铁律**（[theorem-writing-template.md](references/theorem-writing-template.md)）：规范 `Problem`、`Definition`、`Assumption`/`Condition`、`Lemma`、`Proposition`、`Theorem`（六段式顺序 + `Then 1)...; 2)...`）、`Corollary` 与 `Remark`（中文对应 **`说明`**），强制要求**每一个 `Theorem`、`Lemma`、`Proposition`、`Corollary` 在陈述本身直接写出全文层面的最终目的与控制/几何结论**，绝不把核心结论拆入前后引导句或 `Remark`。
 - **通用与五大系列专属标准证明模板**（[proof-templates.md](references/proof-templates.md)、[duan-series-templates.md](references/duan-series-templates.md)）：
@@ -18,7 +18,7 @@
   4. 高阶反步法五步构造与交叉项叠缩证明（`Part III` §4 / *Volume I* §9.2，$\tilde P_i(A_i^{0\sim m_i-1})=\mathring{I}P_i$）；
   5. 充要条件（`Sufficiency:` / `Necessity:`）、多结论逐条证明与双向同胚消元/数学归纳法；
   6. 单调区间分割与有限驻点 ROEA 约化证明（`Duan & Wang 2026`）；
-  7. **OD-FAS 系列**：消去 $\dot y$ 的降阶观测器（$z$-变换）、四分块动态输出反馈补偿器、$T A_E T^{-1}$ 分块上三角相似变换/级联 ISS 证明，以及增广初值 $[X_0^\top\ z_0^\top]^\top$ 输出反馈 RoEA（`OD-FAS Part 1 & Part 4`）；
+  7. **OD-FAS 系列**：消去 $\dot y$ 的降阶观测器（$z$-变换）、四分块动态输出反馈补偿器、$T A_E T^{-1}$ 分块上三角相似变换/级联 ISS 证明，以及增广初值 $[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}}$ 输出反馈 RoEA（`OD-FAS Part 1 & Part 4`）；
   8. **UC-FAS / 时滞 / 广义链式系列**：内外可行集交集 $\mathbb{F}^{\mathrm{in}}\cap\mathbb{F}^{\mathrm{ex}}$ 与三级自然递推亚镇定（`UC-FAS Part I–III`）、输入时滞区间预测器 $Z(s)$（`SCIS 2023`）、广义链式系统不连续缩放与二阶主导模态分离（`SCIS 2024`）。
 - **算例、短图题、三线表与 MATLAB 绘图规范**（[simulation-patterns.md](references/simulation-patterns.md)）：2–6 词名词短语短图题、正文 `"... are shown in Fig. X. It can be observed that ..."` 引图句式、`booktabs` 三线表，以及对齐用户 `matlab/p1ot.m` 的绘图规范。
 - **即拿即用的 IEEEtran LaTeX 论文骨架**：`assets/duan-hofas-paper-template.tex`。
@@ -43,7 +43,7 @@ duan-hofas/
 │   ├── duan-series-templates.md       # 五大专题系列标准范本库（自动化学报/IJSS/SCIS/UC-FAS/OD-FAS）
 │   ├── theorem-writing-template.md    # 正式环境提炼模板库（T1–T6, L1–L6, P1–P5, C1–C4...）
 │   ├── proof-templates.md             # 3 种证明位置范式（M1–M3）与 12 类证明骨架（PT-1 至 PT-12）
-│   ├── corpus-conflict-resolution.md  # 10 处跨篇冲突实证统计与 Check/Draft 裁定
+│   ├── corpus-conflict-resolution.md  # 12 处跨篇冲突实证统计与 Check/Draft 裁定
 │   ├── corpus-guide.md                # 本地全文 MD 库、分拣分类库与 FTS5 检索使用指南
 │   ├── backup-fas-library.md          # 二级后备扩展 FAS 文献库（1,041 篇 0–5 分级）边界与检索规范
 │   └── ...                            # 其余 19 份记号词典、模型注册表、引理卡片与严密性审查参考
@@ -75,7 +75,7 @@ duan-hofas/
 | 资产模块 | 包含文件与覆盖范围 |
 |---|---|
 | **原文写作语料与方法优势对比** | [duan-writing-corpus.md](references/duan-writing-corpus.md)（逐字 `[E]` 原句、衔接词表、去 AI 腔正反表）、[fas-advantages-corpus.md](references/fas-advantages-corpus.md)（7 大维度 FAS 方法优势、对比反步法/反馈线性化/状态空间法及防夸大边界）、[duan-series-templates.md](references/duan-series-templates.md)（《自动化学报》`I–III`、*IJSS* `I–X`、*SCIS* 时滞/链式、*UC-FAS* `I–III`、*OD-FAS* `1, 2 & 4`）、[duan-style-quick-guide.md](references/duan-style-quick-guide.md)、[duan-first-author-habits.md](references/duan-first-author-habits.md)、[writing-style.md](references/writing-style.md) |
-| **正式环境与证明模板库** | [theorem-writing-template.md](references/theorem-writing-template.md)（`T1–T6`、`L1–L6`、`P1–P5`、`C1–C4`、`D1–D2`、`Pr1–Pr3`、`R1–R5` 正式环境模板）、[proof-templates.md](references/proof-templates.md)（`M1–M3` 证明位置范式与 `PT-1` 至 `PT-12` 证明骨架）、[corpus-conflict-resolution.md](references/corpus-conflict-resolution.md)（10 处跨篇冲突实证统计与 Check/Draft 速查表）、[derivation-patterns.md](references/derivation-patterns.md)、[canonical-theorems.md](references/canonical-theorems.md)、[common-assumptions.md](references/common-assumptions.md)、[common-lemmas.md](references/common-lemmas.md) |
+| **正式环境与证明模板库** | [theorem-writing-template.md](references/theorem-writing-template.md)（`T1–T6`、`L1–L6`、`P1–P5`、`C1–C4`、`D1–D2`、`Pr1–Pr3`、`R1–R5` 正式环境模板）、[proof-templates.md](references/proof-templates.md)（`M1–M3` 证明位置范式与 `PT-1` 至 `PT-12` 证明骨架）、[corpus-conflict-resolution.md](references/corpus-conflict-resolution.md)（12 处跨篇冲突实证统计与 Check/Draft 速查表）、[derivation-patterns.md](references/derivation-patterns.md)、[canonical-theorems.md](references/canonical-theorems.md)、[common-assumptions.md](references/common-assumptions.md)、[common-lemmas.md](references/common-lemmas.md) |
 | **经典定义索引、记号词典与模型注册表** | [canonical-definitions-index.md](references/canonical-definitions-index.md)（114 条经典定义九大主题索引与逐字范本）、[concepts-and-notation.md](references/concepts-and-notation.md)、[symbol-dictionary.md](references/symbol-dictionary.md)、[model-definition-registry.md](references/model-definition-registry.md)（按控制目标区分 $f,B$ 正则性）、[concept-lineage.md](references/concept-lineage.md)、[coauthored-comparison.md](references/coauthored-comparison.md) |
 | **算例、物理背景优势、仿真绘图与严密性审查** | [example-library.md](references/example-library.md)、[physical-examples-and-advantages.md](references/physical-examples-and-advantages.md)（9 大物理背景具体动力学、HOFAS/sub-FAS/UC-FAS/OD-FAS 转化形式、仿真参数与各背景专属优势及工程边界）、[simulation-patterns.md](references/simulation-patterns.md)（`matlab/p1ot.m` 作图规范与短图题）、[frequently-cited-references.md](references/frequently-cited-references.md)、[rigor-audit.md](references/rigor-audit.md)、[adversarial-tests.md](references/adversarial-tests.md) |
 | **原始文献目录、语料库与后备库指南** | [corpus-guide.md](references/corpus-guide.md)、[backup-fas-library.md](references/backup-fas-library.md)、[source-catalog.md](references/source-catalog.md)、[volume1-authority.md](references/volume1-authority.md) |
@@ -232,6 +232,10 @@ python3 scripts/search_corpus.py --list-docs
 
 ### 版本演进记录
 
+- **2026-12-10（`v1.2.1`）— 全库转置符号 `^{\mathrm{T}}` 字体核正、Duan 论文符号最高优先级铁律与参数化设计符号标准（Issues #1–#3）**
+  - 完成全部 36 篇一作论文（含段广仁原稿预印本 `OD-FAS Part 1 & Part 4`、`Overview 2024`）及 *Volume I* 的 PDF 内嵌字体逐字符核验（> 630 处转置上标）：确认 **100% 为正体罗马字 `^{\mathrm{T}}`**（`CMR7`/`CMR8`、`Times-Roman`、`MinionPro-Regular`），`\top` 与数学斜体 `^T` 均为 `0` 次；将全仓库参考文档与模板中的转置记号统一规范为 `^{\mathrm{T}}`（Issue #1）。
+  - 写入 **Duan 论文符号享有最高优先级**规则：当外部或新增模块（切换、观测器、Lyapunov/障碍函数、扰动或外部文献）与 Duan 原文核心/分支符号冲突时，保留 Duan 符号不动，优先对外部冲突符号作改名、加修饰或专门定义（Issue #2）。
+  - 对照 *Volume I*（第 3 章与附录 A）、《自动化学报》`2020 I` 及 *IJSS* `Part I, VI, VII` 明确**参数化设计符号标准**：多输入（$r>1$）用 $A_{0\sim n-1}$，单输入/标量通道（$r=1$）统一用小写 $a_{0\sim n-1}$（及标量 $a_0,\ldots,a_{n-1}$），纠正此前部分模板将 OD-FAS 特例 $F_{0\sim n-1}$（仅开环已占用 $A_i(\cdot)$ 时使用）当作默认示例而与参数化特征结构矩阵 $F$ 冲突的问题（Issue #3）。
 - **2026-11-24（`v1.2.0`）— 一级权威库扩充至 36 篇（补齐 `OD-FAS Part 2` 等 4 篇独作）+ 接入二级分级后备 FAS 文本数据库（1,041 篇，0–5 分体系）+ 九大物理背景算例与优势手册**
   - 新增 [physical-examples-and-advantages.md](references/physical-examples-and-advantages.md) 与 `scripts/build_physical_examples_catalog.py`，从一级 36 篇权威库与二级 3–5 分旗舰期刊中系统提炼 **9 大物理背景**（航天器/轨姿一体、四旋翼/无人直升机/空中机械臂、刚/柔性机械臂与龙门平台、吊车/倒立摆/惯性轮摆/弹簧质量、欠驱动船舶/气垫船、移动小车/Brockett/广义链式、柔性伺服/LSRM/直流微电网、主动悬架/气动并联、主动容错/混合脉冲 sub-FAS/Lorenz 基准）的原始动力学方程、具体 FAS 转化形式、奇异集/可行集、代表仿真参数以及各背景上的核心优势与工程边界 `[E]`。
   - 一级权威库新增 4 篇段广仁独作期刊论文：`odfas_2026_part2`（*IJSS* 2026，补齐 *OD-FAS* 多阶输出反馈 Part 2）、`scis_2025_chained3`（*SCIS* 2025，广义链式多向量情形）、`jssc_2022_brockett1` 与 `jssc_2023_brockett2`（*JSSC* 2022/2023，Brockett 第一/第二反例的 FAS 处理）；重跑全量分拣后，一级库升级为 **36 篇一作论文 + *Volume I***、**1,065 个原文块**（939 个正式环境 + 126 个显式 `Proof` 块，新增 +81 块）与 **114 条经典定义**（99 正式 + 15 正文，全部 0 PUA、0 `U+FFFD`、0 行号错位）。

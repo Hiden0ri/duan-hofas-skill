@@ -12,10 +12,10 @@ $$
 \operatorname{Re}\lambda_i(A)\le-\frac{\gamma}{2},
 $$
 
-then there exists $P=P^\top>0$ such that
+then there exists $P=P^{\mathrm{T}}>0$ such that
 
 $$
-A^\top P+PA\le-\gamma P.
+A^{\mathrm{T}} P+PA\le-\gamma P.
 $$
 
 ### Role
@@ -108,8 +108,8 @@ the solution is parameterized by a free matrix $Z$ through
 $$
 V(Z,F)=
 \begin{bmatrix}
-Z^\top&(ZF)^\top&\cdots&(ZF^{n-1})^\top
-\end{bmatrix}^\top,
+Z^{\mathrm{T}}&(ZF)^{\mathrm{T}}&\cdots&(ZF^{n-1})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}},
 \qquad
 W(Z,F)=ZF^n.
 $$
@@ -147,10 +147,10 @@ The source explicitly points to Duan and Yu's LMI text for the underlying linear
 
 ## 7. Explicit solution of a Lyapunov equation `[E]`
 
-For Hurwitz $\Phi$ and $Q=Q^\top>0$, the equation
+For Hurwitz $\Phi$ and $Q=Q^{\mathrm{T}}>0$, the equation
 
 $$
-\Phi^\top P+P\Phi=-Q
+\Phi^{\mathrm{T}} P+P\Phi=-Q
 $$
 
 has a unique solution, for which Part VI gives a polynomial expression in $\Phi$.

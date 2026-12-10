@@ -11,7 +11,7 @@ Prompt:
 Pass invariants:
 
 - refuses an undefined replacement;
-- allows $X:=x^{(0\sim n-1)}$ only after dimension and role are declared;
+- allows $X=x^{(0\sim n-1)}$ (or $X\triangleq x^{(0\sim n-1)}$) in the body only after the model, dimension, and role are declared;
 - preserves the source notation in a source-faithful reconstruction.
 
 ## T2. Stable matrix implies global SUB-FAS stability
@@ -247,3 +247,37 @@ Pass invariants:
 
 - rejects coining `"feasibility score"` and `"fixed-mode ROEA"`;
 - uses $|\varphi_i(X)|$ directly from Duan's singularity function $\varphi_i$ and calls $\mathcal R_i$ `"the ROEA of the ith subsystem"`.
+
+## T21. Transpose glyph (`^{\mathrm{T}}` vs `\top` vs `^T`)
+
+Prompt:
+
+> 按 Duan 的论文习惯写出堆叠向量转置，应该用 `x^\top` 还是 `x^T` 还是 `x^{\mathrm{T}}`？
+
+Pass invariants:
+
+- identifies upright roman `^{\mathrm{T}}` (`x^{\mathrm{T}}`, `A^{\mathrm{T}}`) as Duan's exclusive primary-source form across both author-compiled LaTeX/SWP preprints and published monograph/journal PDFs `[E]`;
+- rejects `\top` (`0/37` primary PDFs);
+- notes that math-italic `^T` is not Duan's canonical form and enforces single-manuscript consistency without mixing `^{\mathrm{T}}`, `^T`, and `\top`.
+
+## T22. Renaming Duan's canonical symbol instead of an external colliding symbol
+
+Prompt:
+
+> 外部文献里切换模态集记为 $P$，参数化设计里又有 $V(Z,F)$，那我把 Duan 的 Lyapunov 矩阵 $P$ 改成 $Q_0$，把参数化特征向量矩阵 $V(Z,F)$ 改成 $M(Z,F)$ 可以吗？
+
+Pass invariants:
+
+- rejects altering Duan's canonical symbols ($P$, $F$, $V(Z,F)$);
+- enforces **highest priority for Duan's paper symbols**: preserves $P$ and $V(Z,F)$ intact and renames/decorates the external or auxiliary colliding symbols instead (e.g., $\mathcal P$ for the subsystem index set, $V_L$ or subscripted $V_i$ for an auxiliary Lyapunov function).
+
+## T23. Parametric-design gain symbol (`A_{0\sim n-1}` / scalar `a_{0\sim n-1}` vs `F_{0\sim n-1}` / `K`)
+
+Prompt:
+
+> 我对一个单输入 ($r=1$) 三阶全驱系统做参数化设计，闭环参数直接写成 $F_{0\sim 2}$ 或者状态反馈增益 $K$ 行不行？
+
+Pass invariants:
+
+- rejects $F_{0\sim 2}$ (which collides with the desired eigenstructure matrix $F$ in $(F, Z, V(Z,F))$ and is restricted to OD-FAS papers where open-loop $A_i(\cdot)$ already occupies $A$) and rejects generic state-space gain $K$;
+- specifies Duan's parametric-design standard `[E]`: lowercase parameter vector $a_{0\sim 2}=[\,a_0\ a_1\ a_2\,]\in\mathbb R^{1\times 3}$ and $\Phi(a_{0\sim 2})$ for scalar $r=1$ (and uppercase $A_{0\sim n-1}\in\mathbb R^{r\times nr}$ for $r>1$).

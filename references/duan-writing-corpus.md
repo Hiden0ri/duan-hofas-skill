@@ -253,25 +253,25 @@ This yields a contradiction. Thus [原结论]. The proof is finished.
 **核心特征**：Duan 的高阶反步法**不把**各高阶子系统降为一阶方程，而是借助反单位阵置换后的 Lyapunov 矩阵 $\tilde P_i(A_i^{0\sim m_i-1}) = \mathring{I}_{m_i} P_i(A_i^{0\sim m_i-1})$ 构造高阶误差变换，使得虚拟控制律 $\alpha_{i-1}$ 在第 $i$ 步只需微分 $m_i - 1$ 次（二阶子系统仅求一阶导数！），并在完整分步构造之后用 `"The above process clearly proves the following result."` 引出主定理：
 
 1. **Preparations（与被控对象无关的预备矩阵）`[E: Volume I, pp. 306–307]`：**
-   - 选取满足 $\operatorname{Re}\lambda_k(\Phi(A_i^{0\sim m_i-1})) \leq -\mu/2$ 的矩阵组及满足 $\Phi^\top P_i + P_i \Phi \leq -\mu P_i$ 的正定矩阵 $P_i(A_i^{0\sim m_i-1}) = [P_{iF}\ P_{iL}]$；
-   - 定义 $\tilde P_i = \mathring{I} P_i$ 及其逆分块 $\tilde P_i^{-1} = [Q_{i1}^\top\ Q_{i2}^\top]^\top$，验证 $Q_{iL} \neq 0$；
+   - 选取满足 $\operatorname{Re}\lambda_k(\Phi(A_i^{0\sim m_i-1})) \leq -\mu/2$ 的矩阵组及满足 $\Phi^{\mathrm{T}} P_i + P_i \Phi \leq -\mu P_i$ 的正定矩阵 $P_i(A_i^{0\sim m_i-1}) = [P_{iF}\ P_{iL}]$；
+   - 定义 $\tilde P_i = \mathring{I} P_i$ 及其逆分块 $\tilde P_i^{-1} = [Q_{i1}^{\mathrm{T}}\ Q_{i2}^{\mathrm{T}}]^{\mathrm{T}}$，验证 $Q_{iL} \neq 0$；
    - 原句：`"It is worth pointing out that all the variables defined above are independent of system (9.1), and can all be easily obtained beforehand."`
 2. **`The First Step`（第一步）`[E: Volume I, §9.2.1]`：**
    - 令 $z_1^{(0\sim m_1-1)} = x_1^{(0\sim m_1-1)}$，引入高阶误差变换：
      $$\tilde P_2(A_2^{0\sim 1})z_2^{(0\sim 1)} = x_2^{(0\sim 1)} - \begin{bmatrix}\alpha_1 \\ 0\end{bmatrix},$$
-     利用 $P_2$ 对称性等价分解为 $P_{2L}^\top z_2^{(0\sim 1)} = x_2 - \alpha_1$ 与 $P_{2F}^\top z_2^{(0\sim 1)} = \dot x_2$；
+     利用 $P_2$ 对称性等价分解为 $P_{2L}^{\mathrm{T}} z_2^{(0\sim 1)} = x_2 - \alpha_1$ 与 $P_{2F}^{\mathrm{T}} z_2^{(0\sim 1)} = \dot x_2$；
    - 代入第一子系统，设计第一虚拟控制律 $\alpha_1 = -L_1^{-1}(A_1^{0\sim 1}z_1^{(0\sim 1)} + \alpha_1^*)$；
-   - 原句：`"The closed-loop subsystem resulted in by this control law is \ddot z_1 + A_1^{0\sim 1}z_1^{(0\sim 1)} = \varphi_1 + w_1, with ... and w_1 = L_1 P_{2L}^\top z_2^{(0\sim 1)}."`
+   - 原句：`"The closed-loop subsystem resulted in by this control law is \ddot z_1 + A_1^{0\sim 1}z_1^{(0\sim 1)} = \varphi_1 + w_1, with ... and w_1 = L_1 P_{2L}^{\mathrm{T}} z_2^{(0\sim 1)}."`
 3. **`The Second Step` / `The k-th Step`（递推中间步）`[E: Volume I, §9.2.2–9.2.3]`：**
    - 对 $\alpha_{k-1}$ 求导并分离确定项与不确定项：`"Similar to the second step, taking derivative of the above equation, and further separating its certain part and uncertain part, yield \dot\alpha_{k-1} = h_{k-1}(\cdot) + \Delta h_{k-1}(\cdot)"`；
-   - 由 $\tilde P_k^{-1}$ 写出 $z_k^{(m_k)}$，引入下一步变换 $\tilde P_{k+1} z_{k+1}^{(0\sim 1)} = x_{k+1}^{(0\sim 1)} - [\alpha_k^\top\ 0]^\top$；
-   - 设计含层间耦合抵消项 $+v_{k-1}$（其中 $v_{k-1} = L_{k-1}^\top P_{k-1,L} z_{k-1}^{(0\sim 1)}$）的虚拟控制律 $\alpha_k$，得到闭环子系统 $\ddot z_k + A_k^{0\sim 1}z_k^{(0\sim 1)} = \varphi_k + w_k - v_{k-1}$。
+   - 由 $\tilde P_k^{-1}$ 写出 $z_k^{(m_k)}$，引入下一步变换 $\tilde P_{k+1} z_{k+1}^{(0\sim 1)} = x_{k+1}^{(0\sim 1)} - [\alpha_k^{\mathrm{T}}\ 0]^{\mathrm{T}}$；
+   - 设计含层间耦合抵消项 $+v_{k-1}$（其中 $v_{k-1} = L_{k-1}^{\mathrm{T}} P_{k-1,L} z_{k-1}^{(0\sim 1)}$）的虚拟控制律 $\alpha_k$，得到闭环子系统 $\ddot z_k + A_k^{0\sim 1}z_k^{(0\sim 1)} = \varphi_k + w_k - v_{k-1}$。
 4. **`The n-th Step`（末步实际控制律）`[E: Volume I, §9.2.4]`：**
    - `"Continue the above process, and suppose that the expressions of \alpha_{n-1}, \dot\alpha_{n-1}, h_{n-1} and \Delta h_{n-1} have all been obtained. Then, similar to the previous treatment, we can obtain ..."`
    - 设计实际控制律 $u = -L_n^{-1}(A_n^{0\sim 1}z_n^{(0\sim 1)} + u^*)$（含 $+v_{n-1}$），得到末级闭环 $\ddot z_n + A_n^{0\sim 1}z_n^{(0\sim 1)} = \varphi_n - v_{n-1}$。
 5. **`The Conclusion`（总 Lyapunov 函数叠缩与引出定理）`[E: Volume I, §9.2.5]`：**
-   - 定义 $V = \sum_{i=1}^n V_i$，$V_i = (z_i^{(0\sim 1)})^\top P_i z_i^{(0\sim 1)}$；
-   - 验证交叉项恒等式 $(z_i^{(0\sim 1)})^\top P_{iL} w_i = (z_{i+1}^{(0\sim 1)})^\top P_{i+1,L} v_i$；
+   - 定义 $V = \sum_{i=1}^n V_i$，$V_i = (z_i^{(0\sim 1)})^{\mathrm{T}} P_i z_i^{(0\sim 1)}$；
+   - 验证交叉项恒等式 $(z_i^{(0\sim 1)})^{\mathrm{T}} P_{iL} w_i = (z_{i+1}^{(0\sim 1)})^{\mathrm{T}} P_{i+1,L} v_i$；
    - 原句：`"Adding the equations in (9.56) side by side, and using the relations in (9.58), give \dot V \leq -\mu V + n\varepsilon. The above process clearly proves the following result."`（紧接 `Theorem`）。
 
 ### 7.5 充要条件证明（Sufficiency & Necessity）`[E: Duan 2023 TCYB, Proposition 2]`
@@ -353,7 +353,7 @@ This yields a contradiction. Thus [原结论]. The proof is finished.
 ## 9. 五大专题系列专属结构标准范本索引 `[E]`
 
 针对具体分支或中文稿件/开题报告撰写，请直接查阅 **[duan-series-templates.md](duan-series-templates.md)** 中的分系列结构范本与逐字原句库：
-1. **最新 OD-FAS 输出依赖全驱系列（2026 `Part 1` 单阶 & `Part 4` 二阶动力学系统）**：$f_x + f_y$ 可测分离与控制变换降维、消去 $\dot y$ 的降阶观测器（$z = \hat q_2 + L y$）、理想全状态律替换化为 $(K_{11},K_{12},K_{21},K_{22})$ 动态补偿器、$T A_E T^{-1}$ 分块三角化与级联 ISS 证明、纯位置 vs 纯速度对偶 `Remark`、增广初值 $[X_0^\top\ z_0^\top]^\top$ 输出反馈 RoEA；
+1. **最新 OD-FAS 输出依赖全驱系列（2026 `Part 1` 单阶 & `Part 4` 二阶动力学系统）**：$f_x + f_y$ 可测分离与控制变换降维、消去 $\dot y$ 的降阶观测器（$z = \hat q_2 + L y$）、理想全状态律替换化为 $(K_{11},K_{12},K_{21},K_{22})$ 动态补偿器、$T A_E T^{-1}$ 分块三角化与级联 ISS 证明、纯位置 vs 纯速度对偶 `Remark`、增广初值 $[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}}$ 输出反馈 RoEA；
 2. **UC-FAS 受约束单向连接全驱系列（2025 `Part I–III`）**：强/弱单向连接定义、内部/外部可行集 $\mathbb{F}^{\mathrm{in}}\cap\mathbb{F}^{\mathrm{ex}}$ 与内外 RoEA、三级自然递推亚镇定构造及直和吸引域 $\mathcal{R}_{xyz} = \mathcal{R}_x\oplus\mathcal{R}_y\oplus\mathcal{R}_z$、单侧不穿零约束实根半平面扇区引理；
 3. **IJSS 抗扰解耦（`Part VI`）与离散时间系统（`Part X`）**：HOFAS 天然抗扰 `Remark`、GSE 参数化 $H_2$ 衰减与非齐次 GSE/RCF 渐近解耦；离散后退步 $x^{\lfloor 0\sim n\rfloor}(k)$ 与前进步 $x^{\lceil 0\sim n\rceil}(k)$ 反向堆叠记号、Schur 伴随矩阵 $\Psi(A_{0\sim n-1})$；
 4. **SCIS 三大双篇系列（离散时滞 `Part 1–2`、连续时滞 `Part 1–2`、广义链式系统 `Part 1–2`）与 TCYB Type I 时滞鲁棒系列**：逐时刻可行点集 $\mathbb{F}_k$ 与亚能控性、状态时滞包络球内估计、输入时滞区间预测器 $Z(s)$ 两步证明、链式非完整指数缩放与二阶主导模态分离；

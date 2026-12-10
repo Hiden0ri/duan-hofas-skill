@@ -45,8 +45,8 @@
 
 ### 1.4 输出依赖亚全驱系统（sub-OD-FAS）与增广初值 RoEA 刻画 `[E: OD-FAS Part 1, §4.1–4.2]`
 - **静态输出反馈 RoEA**：利用状态转移矩阵 $\Xi_s(t,0)$ 与输出映射 $\Pi_s(t)=C(t)\Xi_s(t,0)$ 将 $\det B(y(t-\sigma_j(t))\vert_{j=1\sim q}, t)\neq 0$ 化为 $X_0\in\mathbb{R}^{nr}$ 的约束集 $\mathcal{R}$；
-- **动态输出反馈增广 RoEA（极其关键的结构特征）`[E: Part 1, Theorem 4.2]`**：因动态补偿器状态 $z(t)\in\mathbb{R}^\nu$ 共同决定输出轨迹 $y(t, z_0, X_0) = C(t)[\,I_{nr}\ 0\,]\Xi_d(t,0)[X_0^\top\ z_0^\top]^\top$，**动态输出反馈的 RoEA 定义在增广初值空间 $[X_0^\top\ z_0^\top]^\top \in \mathbb{R}^{nr+\nu}$ 上**：
-  > `"Theorem 4.2: Let (87) be a stabilizing controller for linear system (81). Then, under the feasibility condition [X_0^\top\ z_0^\top]^\top \in \mathcal{R}, the following output feedback controller ... makes sense and drives the closed-loop response [x^{(0\sim n-1)}(t)^\top\ z(t)^\top]^\top exponentially to zero."`
+- **动态输出反馈增广 RoEA（极其关键的结构特征）`[E: Part 1, Theorem 4.2]`**：因动态补偿器状态 $z(t)\in\mathbb{R}^\nu$ 共同决定输出轨迹 $y(t, z_0, X_0) = C(t)[\,I_{nr}\ 0\,]\Xi_d(t,0)[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}}$，**动态输出反馈的 RoEA 定义在增广初值空间 $[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}} \in \mathbb{R}^{nr+\nu}$ 上**：
+  > `"Theorem 4.2: Let (87) be a stabilizing controller for linear system (81). Then, under the feasibility condition [X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}} \in \mathcal{R}, the following output feedback controller ... makes sense and drives the closed-loop response [x^{(0\sim n-1)}(t)^{\mathrm{T}}\ z(t)^{\mathrm{T}}]^{\mathrm{T}} exponentially to zero."`
 - **同胚逆向恢复说明原句 `[E: Part 1, §3.3.2; Part 4, Remark 8.1]`**：
   - `"Please note that once the state x^{(0\sim 3)} is obtained, the state of the original system (65) ... can be obtained through diffeomorphism (69). Furthermore, it follows from Lemma 3.3 that ... also converge to zero uniformly exponentially."`
 
@@ -63,7 +63,7 @@
 - **强连接转弱连接 `Remark 4.1`**：`"Let us point out that often a strongly UC-FAS can be converted into a weakly UC-FAS by certain control transformations."`
 
 ### 2.2 内外可行集（Internal & External Feasibility Sets）与内外 RoEA 分解 `[E: UC-FAS Part II, Defs. 2.1–2.2]`
-当系统同时存在输入矩阵奇异性与状态—控制高阶导数联合约束 $[x^{(0\sim n-1)\top},\ u^{(0\sim\omega-1)\top}]^\top \in \mathbb{S}_s$ 时，采用标准双层分解：
+当系统同时存在输入矩阵奇异性与状态—控制高阶导数联合约束 $[x^{(0\sim n-1)\mathrm{T}},\ u^{(0\sim\omega-1)\mathrm{T}}]^{\mathrm{T}} \in \mathbb{S}_s$ 时，采用标准双层分解：
 - **定义原句（`Definition 2.1 & 2.2`）**：
   > `"Definition 2.1: Let \mathbb{F}^{\mathrm{in}} and \mathbb{F}^{\mathrm{ex}} be defined by (5) and (10), respectively. Then, the two sets \mathbb{F}^{\mathrm{in}} and \mathbb{F}^{\mathrm{ex}} are called the internal and external feasibility sets for the constrained FAS (1) and (2), respectively. Furthermore, the following set \mathbb{F} = \mathbb{F}^{\mathrm{in}} \cap \mathbb{F}^{\mathrm{ex}} is called the (overall) feasibility set."`
   > `"Definition 2.2: Let \mathcal{R}^{\mathrm{in}} and \mathcal{R}^{\mathrm{ex}} be defined by (13) and (14), respectively. Then, the two sets \mathcal{R}^{\mathrm{in}} and \mathcal{R}^{\mathrm{ex}} are called the internal and external RoEAs ... \mathcal{R} = \mathcal{R}^{\mathrm{in}} \cap \mathcal{R}^{\mathrm{ex}}."`
@@ -105,9 +105,9 @@
 ### 3.2 `Part X`：离散时间高阶全驱系统基础与移位记号 `[E: IJSS 2022, Part X; Overview 2024, Eq. (7)]`
 1. **前进步（Step-Forward）与后退步（Step-Backward）记号的严格区分（上下括号与分量排列顺序相反！）**：
    - **前进步算子（下取整括号 `floor`）** $x^{\lfloor i\rfloor}(k) = x(k+i)$，堆叠向量**从最高超前步往当前排**：
-     $$x^{\lfloor 0\sim n\rfloor}(k) = \begin{bmatrix} x^\top(k+n) & \cdots & x^\top(k+1) & x^\top(k) \end{bmatrix}^\top;$$
+     $$x^{\lfloor 0\sim n\rfloor}(k) = \begin{bmatrix} x^{\mathrm{T}}(k+n) & \cdots & x^{\mathrm{T}}(k+1) & x^{\mathrm{T}}(k) \end{bmatrix}^{\mathrm{T}};$$
    - **后退步算子（上取整括号 `ceiling`）** $x^{\lceil i\rceil}(k) = x(k-i)$，堆叠向量**从当前时刻往过去排**：
-     $$x^{\lceil 0\sim n\rceil}(k) = \begin{bmatrix} x^\top(k) & x^\top(k-1) & \cdots & x^\top(k-n) \end{bmatrix}^\top.$$
+     $$x^{\lceil 0\sim n\rceil}(k) = \begin{bmatrix} x^{\mathrm{T}}(k) & x^{\mathrm{T}}(k-1) & \cdots & x^{\mathrm{T}}(k-n) \end{bmatrix}^{\mathrm{T}}.$$
 2. **前进步与后退步模型的控制本质差异（`Definition 3.2` & `Remark 3.1–3.2`）**：
    - 前进步模型 $x(k+n) = \sum_{i=0}^{n-1}A_{n-i-1}x(k+i) + Bu(k)$ **本质上是含输入时滞的离散系统**；
    - 后退步模型 $x(k+1) = f(x^{\lceil 0\sim n-1\rceil}(k), k) + B(x^{\lceil 0\sim n-1\rceil}(k), k)u(k)$ 可直接由当前及历史状态因果求解 $u(k)$，获得定常线性闭环 $x(k+1) = A_{0\sim \varpi-1}x^{\lceil 0\sim\varpi-1\rceil}(k) + v(k)$。
@@ -130,7 +130,7 @@
 ### 4.2 连续时滞系列（SCIS 2023 `Part 1` 状态时滞 & `Part 2` 输入时滞）与 Type I 时滞鲁棒镇定（TCYB 2023）`[E]`
 1. **状态时滞 sub-FAS 包络球内估计证明结构（`SCIS 2023 Part 1, §6 Theorems 3–7`）**：
    - 控制律直接对消全部时变状态时滞非线性项，闭环化为 $\dot y = A_c y$；
-   - 由 Lyapunov 方程 $A_c^\top P + P A_c = -I_n$（得 $\kappa = \sqrt{\|P\|\|P^{-1}\|}$）或特征结构谱分解求出瞬态包络常数 $\kappa > 0$，使 $\|T e^{A_c t}y(0)\| \le \kappa\|y(0)\|$；
+   - 由 Lyapunov 方程 $A_c^{\mathrm{T}} P + P A_c = -I_n$（得 $\kappa = \sqrt{\|P\|\|P^{-1}\|}$）或特征结构谱分解求出瞬态包络常数 $\kappa > 0$，使 $\|T e^{A_c t}y(0)\| \le \kappa\|y(0)\|$；
    - 若球域 $B = \{z \mid \|z\| \le d\} \subset \mathbb{F}$，则初值球 $B_0 = \{y \mid \|y\| \le d/\kappa\}$ 保证全时域时滞状态 $T y(t-\sigma(t)) \in B \subset \mathbb{F},\ \forall t \ge 0$。
 2. **输入时滞微分预估器（Predictor）两步证明结构（`SCIS 2023 Part 2, §4 Lemma 1 & Theorem 1`）**：
    - **Step 1（构造区间 $s\in[0,h]$ 预估器引理 `Lemma 1`）**：构造辅助微分系统 $\dot Z(s) = \Phi(0_{0\sim n-1})Z(s) + B_c[f(\cdot) + B(\cdot)u(s+t-h)],\ s\in[0,h]$，初值段取历史测量轨迹 $Z(\theta)=x^{(0\sim n-1)}(\theta+t),\ \theta\in[-\tau(t),0]$，由解的唯一性（`Assumption A3`）证明 $Z(s) = x^{(0\sim n-1)}(t+s)$；

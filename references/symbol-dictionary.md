@@ -30,7 +30,8 @@ Do not replace $i\sim j$ with an interval of real numbers. In Duan's notation it
 
 | Symbol | Meaning | Scope note |
 |---|---|---|
-| $A^\top$ | transpose | recurring |
+| $A^{\mathrm{T}}$ | transpose (upright roman `\mathrm{T}` across all Duan raw preprints, *Volume I*, and journal PDFs; never `\top` or italic `^T`) | core |
+| $A^{\mathrm{H}}$ | conjugate transpose (upright `\mathrm{H}`) | *Volume I* Notations |
 | $\det A$ | determinant | core |
 | $A^{-1}$ | inverse, when it exists | core |
 | $\operatorname{adj}(A)$ | adjoint/adjugate used in the source | SUB-FAS, delay, robust branches |
@@ -48,13 +49,13 @@ If the paper says “adjoint matrix,” check whether its formula requires the c
 For a symmetric positive definite $P$,
 
 $$
-\lVert x\rVert_P=(x^\top Px)^{1/2}.
+\lVert x\rVert_P=(x^{\mathrm{T}} Px)^{1/2}.
 $$
 
 The Euclidean norm is
 
 $$
-\lVert x\rVert=\lVert x\rVert_I=(x^\top x)^{1/2}.
+\lVert x\rVert=\lVert x\rVert_I=(x^{\mathrm{T}} x)^{1/2}.
 $$
 
 Some output-dependent papers explicitly use $\lVert A\rVert$ for the spectral norm. Never assume an unspecified matrix norm in a proof that needs a numerical bound; state the norm used by the source.
@@ -69,8 +70,8 @@ $$
 x_{i\sim j}
 =
 \begin{bmatrix}
-x_i^\top&x_{i+1}^\top&\cdots&x_j^\top
-\end{bmatrix}^\top.
+x_i^{\mathrm{T}}&x_{i+1}^{\mathrm{T}}&\cdots&x_j^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
 ### 4.2 Derivative stack of one variable
@@ -81,8 +82,8 @@ $$
 x^{(n_1\sim n_2)}
 =
 \begin{bmatrix}
-(x^{(n_1)})^\top&(x^{(n_1+1)})^\top&\cdots&(x^{(n_2)})^\top
-\end{bmatrix}^\top.
+(x^{(n_1)})^{\mathrm{T}}&(x^{(n_1+1)})^{\mathrm{T}}&\cdots&(x^{(n_2)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
 In particular,
@@ -91,8 +92,8 @@ $$
 x^{(0\sim n)}
 =
 \begin{bmatrix}
-x^\top&\dot x^\top&\cdots&(x^{(n)})^\top
-\end{bmatrix}^\top.
+x^{\mathrm{T}}&\dot x^{\mathrm{T}}&\cdots&(x^{(n)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
 ### 4.3 Same derivative range for consecutive variables
@@ -113,8 +114,8 @@ $$
 \left.x_k^{(n_k)}\right\rvert_{k=i\sim j}
 =
 \begin{bmatrix}
-(x_i^{(n_i)})^\top&\cdots&(x_j^{(n_j)})^\top
-\end{bmatrix}^\top.
+(x_i^{(n_i)})^{\mathrm{T}}&\cdots&(x_j^{(n_j)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
 ### 4.5 Common lower order and variable upper orders
@@ -123,8 +124,8 @@ $$
 \left.x_k^{(n_0\sim n_k)}\right\rvert_{k=i\sim j}
 =
 \begin{bmatrix}
-(x_i^{(n_0\sim n_i)})^\top&\cdots&(x_j^{(n_0\sim n_j)})^\top
-\end{bmatrix}^\top.
+(x_i^{(n_0\sim n_i)})^{\mathrm{T}}&\cdots&(x_j^{(n_0\sim n_j)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
 These heterogeneous-order stacks are fundamental in multi-order FASs. Do not flatten them into $X$ unless $X$ is explicitly defined.
@@ -170,7 +171,19 @@ $$
 
 for its block companion matrix.
 
-The index $k$ identifies the subsystem; the second index identifies derivative order. Do not rewrite $A_{k,j}$ as a single gain $K$ if comparing with Duan's theorem.
+The index $k$ identifies the subsystem; the second index identifies derivative order. Do not rewrite $A_{k,j}$ as a single state-space gain $K$ if comparing with Duan's theorem.
+
+**Single-input / scalar channel specialization ($r=1$) `[E: Volume I, Appendix A, pp. 415–418; UC-FAS Part III, Eq. (52)–(59)]`**: When $r=1$ (or for a scalar decoupled channel $r_k=1$), Duan writes the parameter row in **lowercase**:
+
+$$
+a_{0\sim n-1}
+=
+\begin{bmatrix}
+a_0&a_1&\cdots&a_{n-1}
+\end{bmatrix}\in\mathbb R^{1\times n},
+$$
+
+with scalar closed-loop equation $x^{(n)}+a_{n-1}x^{(n-1)}+\cdots+a_0x=x^{(n)}+a_{0\sim n-1}x^{(0\sim n-1)}=0$ and companion matrix $\Phi(a_{0\sim n-1})\in\mathbb R^{n\times n}$. Keep uppercase $A_{0\sim n-1}$ for $r>1$ and lowercase $a_{0\sim n-1}$ for $r=1$, matching the cited Duan paper.
 
 ## 6. Standard input-injection matrices — recurring `[E]`
 
@@ -181,7 +194,7 @@ B_c
 =
 \begin{bmatrix}
 0&\cdots&0&I_r
-\end{bmatrix}^\top,
+\end{bmatrix}^{\mathrm{T}},
 $$
 
 and the zero-dynamics shift matrix is written as
@@ -238,12 +251,16 @@ $$
 
 | Symbol | Meaning |
 |---|---|
+| $A_{0\sim m-1}\in\mathbb R^{r\times mr}$ (or lowercase $a_{0\sim m-1}\in\mathbb R^{1\times m}$ when $r=1$) | closed-loop / controller parameter matrix (or scalar parameter vector when $r=1$) |
 | $F$ | selected target matrix carrying the desired closed-loop eigenstructure |
-| $Z$ | free parameter matrix |
+| $Z\in\mathbb R^{r\times mr}$ (or row vector $z\in\mathbb R^{1\times m}$ when $r=1$) | free parameter matrix representing design degrees of freedom |
 | $V(Z,F)$ | stacked matrix formed from $Z,ZF,\ldots,ZF^{m-1}$ |
 | $\det V(Z,F)\ne0$ | admissibility condition for the parameter choice |
 
-The letter $F$ here is a matrix and is not the feasible set $\mathcal F$. Preserve calligraphic $\mathcal F$ for feasibility to avoid collision.
+**Parametric-design symbol discipline `[E]`**:
+- Always retain $A_{0\sim n-1}$ (for $r>1$; multi-order decoupled $A_{k,0\sim\mu_k-1}$, coupled $A_E$) or **lowercase $a_{0\sim n-1}$** (for $r=1$, e.g., $a_{0\sim n-1}=-\Gamma V^{-1}$ in *Volume I* Appendix A Corollary A.4 & Eq. (A.67)) as the controller/closed-loop parameter symbol. Never replace it with state-space gain $K$, and never use $F_{0\sim n-1}$ when parametric matrix $F$ is present ($F_{0\sim n-1}$ appears only in `OD-FAS Part 1, 2, 4` where open-loop plant terms already occupy $A_i(\cdot)$).
+- When parameterizing the Hurwitz target matrix $F$ itself, preserve the exact pole-scalar convention of the cited Duan paper: *IJSS Part I* (§4.1) and *Part VI* (§5.2, $H_2$ optimization Eq. (112)–(129)) parameterize real poles as $-a_i$ with positive scalars $a_i>0$ ($a_i^{\min}\le a_i\le a_i^{\max}$) and complex blocks with $\alpha,\beta>0$, whereas *Volume I* Appendix A Eq. (A.8)–(A.10) uses negative scalars $s_k<0$ and $\alpha_i,\beta_i<0$.
+- The letter $F$ here is a matrix and is not the feasible set $\mathbb F$ / $\mathcal F$. Preserve blackboard bold $\mathbb F$ or calligraphic $\mathcal F$ for feasibility to avoid collision.
 
 ## 8. Single- and multi-order FAS variables — core `[E]`
 
@@ -364,17 +381,22 @@ Output-dependent papers deliberately change the available-information pattern. D
 
 The constrained unidirectionally connected series explicitly declares separate symbols for the end of a proof and the end of an example. OCR may render these as indistinguishable boxes. Preserve the journal PDF glyphs when typesetting, or use the target journal's standard proof environment rather than guessing.
 
-## 17. Collision audit before writing
+## 17. Duan symbol highest-priority & collision-resolution rule
 
-Before using a symbol, check:
+**Core priority rule**: Duan's canonical paper symbols in the selected model branch ($x, u, y, n, r, \mu_k, \eta, f, B, B_c, A_{0\sim n-1}/a_{0\sim n-1}, \Phi(\cdot), F, Z, V(Z,F), \varphi_0, \varphi_\infty, \varphi, \mathbb S/\mathcal S, \mathbb F/\mathcal F, X_0, \mathcal R/R_s$) hold **highest priority**. Whenever a symbol collision occurs between Duan's canonical notation and an external or newly introduced module (switching index/signal, Lyapunov or barrier function, observer, exogenous disturbance, optimization weight, or symbol imported from external literature), **preserve Duan's symbol unchanged and rename, decorate, or specially define the external conflicting symbol**:
 
-1. Does it already have a core meaning?
-2. Does the selected branch redefine it?
-3. Is the user's project using the same symbol differently?
-4. Are its dimension and dependence on $(x,t,\zeta)$ explicit?
-5. Is it a matrix stack, derivative stack, or indexed family?
+- If parametric design $(F, Z, V(Z,F))$ is used, keep $F$ and $V(Z,F)$ intact; write $\mathbb F$ or $\mathcal F$ (never bare $F$) for the feasible set, and write $V_L(\cdot)$, $W_L(\cdot)$, or subscripted $V_i(\cdot)$ if a Lyapunov function would collide with $V(Z,F)$.
+- Keep $P$ for a symmetric positive definite Lyapunov matrix ($A^{\mathrm{T}}P+PA=-Q$); in switched FAS/sub-FAS manuscripts, use calligraphic $\mathcal P=\{1,2,\ldots,N\}$ for the subsystem index set rather than bare $P$.
+- In robust/adaptive branches where $\rho(\cdot)$ is Duan's uncertainty-bound function, or delay/singular-value contexts where $\sigma_j(t)$ / $\sigma_{\min}(B)$ appear, decorate or rename external margin/switching symbols rather than altering Duan's branch symbols.
 
-If any answer is uncertain, retain the source symbol with a locator and mark `[U]`; do not “clean up” the notation from memory.
+Before introducing any symbol, check:
+
+1. Does it already have a Duan core or selected-branch meaning (highest priority)?
+2. If an external/added object uses the same letter, how should the external symbol be renamed or decorated?
+3. Are its dimension and dependence on $(x,t,\zeta)$ explicit?
+4. Is it a matrix stack, derivative stack, or indexed family?
+
+If any source attribution is uncertain, retain the source symbol with a locator and mark `[U]`; do not “clean up” Duan's notation from memory.
 
 ## 18. HOFAS standard-representation discipline `[E/D]`
 
@@ -444,8 +466,8 @@ $$
 x^{(0\sim n-1)}
 =
 \begin{bmatrix}
-x^\top&\dot x^\top&\cdots&(x^{(n-1)})^\top
-\end{bmatrix}^\top
+x^{\mathrm{T}}&\dot x^{\mathrm{T}}&\cdots&(x^{(n-1)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}
 \in\mathbb R^{nm},
 $$
 
@@ -494,8 +516,8 @@ $$
 \mathring A_{0\sim n-1}
 =
 \begin{bmatrix}
-A_0^\top&A_1^\top&\cdots&A_{n-1}^\top
-\end{bmatrix}^\top,
+A_0^{\mathrm{T}}&A_1^{\mathrm{T}}&\cdots&A_{n-1}^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}},
 $$
 
 together with

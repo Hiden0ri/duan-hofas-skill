@@ -13,7 +13,7 @@
 
 ### 1.1 刚体航天器欧拉角姿态系统（二阶 sub-FAS）
 - **来源**：`ijss_2022_part8` §6（Primary / S5，*IJSS* 2022, p.13–15）
-- **原始动力学形式**（$Z(\psi)\to X(\phi)\to Y(\vartheta)$ 旋转序，$q=[\phi,\vartheta,\psi]^\top$ 为滚转/俯仰/偏航角，$u\in\mathbb{R}^3$ 为控制力矩）：
+- **原始动力学形式**（$Z(\psi)\to X(\phi)\to Y(\vartheta)$ 旋转序，$q=[\phi,\vartheta,\psi]^{\mathrm{T}}$ 为滚转/俯仰/偏航角，$u\in\mathbb{R}^3$ 为控制力矩）：
   $$M(q)\ddot q + D(q,\dot q)\dot q + \xi(q,\dot q) = u, \quad M(q)=\begin{bmatrix} I_x\cos\vartheta & 0 & -I_x\cos\phi\sin\vartheta \\ 0 & I_y & I_y\sin\phi \\ I_z\sin\vartheta & 0 & I_z\cos\phi\cos\vartheta \end{bmatrix}.$$
 - **HOFAS / sub-FAS 转化形式**：自然二阶全驱（无需降阶为一阶状态空间），直接改写为标准二阶 sub-FAS：
   $$\ddot q = f(q,\dot q) + B(q)u, \quad f(q,\dot q)=-M^{-1}(q)[D(q,\dot q)\dot q+\xi(q,\dot q)], \quad B(q)=M^{-1}(q).$$
@@ -21,7 +21,7 @@
   $$\mathbb{S}=\left\{q\in\mathbb{R}^3 \;\middle|\; \phi = \pm\frac{(2k+1)\pi}{2},\; k=0,1,2,\ldots\right\}, \quad d_0 = \frac{\pi}{2}.$$
 - **代表仿真参数**：$I_x=18,\; I_y=21,\; I_z=24$；权重 $Q_a=\mathrm{diag}(1,2.5),\; Q_b=\gamma I_4,\; R_b=I_2$；滚转通道与俯仰/偏航通道解耦优化后初值可行域显式给出为 $\phi^2(0)+\dot\phi^2(0)<0.9415$（初值例 $\phi(0)=0.5236,\dot\phi(0)=-0.2104,\vartheta(0)=-2\pi/3,\dot\vartheta(0)=1.2$）。
 - **FAS 在该背景上的优势 `[E]`**：
-  1. 保留拉格朗日/牛顿-欧拉二阶物理结构，直接消去全部科氏与惯量耦合非线性，将姿态控制化为解耦的线性定常闭环 $\ddot\phi=v_a,\; [\ddot\vartheta,\ddot\psi]^\top=v_b$；
+  1. 保留拉格朗日/牛顿-欧拉二阶物理结构，直接消去全部科氏与惯量耦合非线性，将姿态控制化为解耦的线性定常闭环 $\ddot\phi=v_a,\; [\ddot\vartheta,\ddot\psi]^{\mathrm{T}}=v_b$；
   2. 将奇异变量 $\phi$ 与非奇异通道 $(\vartheta,\psi)$ 解耦设计二次最优指标（仅对 $\phi$ 通道施加 RoEA 初值约束），显著扩大允许的俯仰/偏航初始范围并保持平稳低加速度机动。
 - **适用前提与局限边界 `[E]`**：依赖惯量矩阵 $M(q)$ 精度；欧拉角表示固有 $|\phi|<\pi/2$ 奇异面，大角度无退绕机动需结合四元数/MRP/Twistor 表示（见 1.4 节）及干扰观测器。
 
@@ -31,7 +31,7 @@
   $$J_1\dot\omega_1 = (J_2-J_3)\omega_2\omega_3+\tau_1,\quad J_2\dot\omega_2 = (J_3-J_1)\omega_3\omega_1+\tau_2,\quad J_3\dot\omega_3 = (J_1-J_2)\omega_1\omega_2.$$
 - **sub-FAS 转化形式**：令 $a=(J_1-J_2)/J_3\neq 0$，$(x,y,z)=(a\omega_1,\omega_2,\omega_3)$ 及输入变换化为 Brockett 第一反例 $\dot x=u_1,\;\dot y=u_2,\;\dot z=xy$。在 $y(t)\neq 0$ 上消去 $x=\dot z/y$ 得混阶 sub-FAS：
   $$\begin{bmatrix}\ddot z \\ \dot y\end{bmatrix} = \begin{bmatrix} y & \dot z/y \\ 0 & 1 \end{bmatrix}\begin{bmatrix}u_1 \\ u_2\end{bmatrix}.$$
-- **奇异集 / 可行集**：综合两个坐标分支可得几乎全局可行集 $\mathbb{F}=\{(x_0,y_0,z_0)^\top\in\mathbb{R}^3 \mid x_0^2+y_0^2\neq 0\}$（仅剔除 $z_0$ 轴一条直线）。
+- **奇异集 / 可行集**：综合两个坐标分支可得几乎全局可行集 $\mathbb{F}=\{(x_0,y_0,z_0)^{\mathrm{T}}\in\mathbb{R}^3 \mid x_0^2+y_0^2\neq 0\}$（仅剔除 $z_0$ 轴一条直线）。
 - **FAS 在该背景上的优势 `[E]`**：
   1. 经典结论表明该系统不可反馈线性化且不存在光滑指数镇定律（线性化不可镇定）；传统光滑反馈（Brockett / Byrnes–Isidori）只能非指数渐近收敛。
   2. 通过 sub-FAS 亚镇定，仅用**光滑时不变反馈**即可在除去 $z_0$ 轴的全空间实现**指数收敛**，且吸引域无界、边界精确刻画；若初值恰落 $z_0$ 轴，仅需极简预控制器作微小机动推离 $z_0$ 轴即可切换接管实现全局镇定。
@@ -76,16 +76,16 @@
 
 #### 路线 A：4–4–4–2 混阶 sub-FAS（整体消元，无内外环近似）
 - **来源**：`J2026_127`（S4，L. Xu, X. Wang, G. Duan, *IEEE TAES* 2026, p.2–4）
-- **原始动力学形式**（6-DOF 仅 4 输入 $[u_1,u_2,u_3,u_4]^\top$，位置 $(x,y,z)$ 与欧拉角 $(\phi,\theta,\psi)$）：
+- **原始动力学形式**（6-DOF 仅 4 输入 $[u_1,u_2,u_3,u_4]^{\mathrm{T}}$，位置 $(x,y,z)$ 与欧拉角 $(\phi,\theta,\psi)$）：
   $$\ddot x = u_1(\cos\psi\sin\theta\cos\phi+\sin\psi\sin\phi),\quad \ddot y = u_1(\sin\psi\sin\theta\cos\phi-\cos\psi\sin\phi),\quad \ddot z = u_1\cos\theta\cos\phi - g,$$
   $$\ddot\phi = \frac{I_y-I_z}{I_x}\dot\theta\dot\psi + \frac{l}{I_x}u_2,\quad \ddot\theta = \frac{I_z-I_x}{I_y}\dot\phi\dot\psi + \frac{l}{I_y}u_3,\quad \ddot\psi = \frac{I_x-I_y}{I_z}\dot\theta\dot\phi + \frac{l}{I_z}u_4.$$
-- **sub-FAS 转化形式**：由位置三式显式反解 $u_1=\Delta_2,\;\phi=\arcsin(\Delta_1/\Delta_2),\;\theta=\arctan(\Delta_4/\Delta_5)$（$\Delta_5=\ddot z+g$），二次求导代入姿态方程，以 $q=[x,y,z,\psi]^\top$、扩展输入 $\tau=[u_1',u_2,u_3,u_4]^\top$（$u_1'=\dot u_1^2+u_1\ddot u_1$）构成**混阶 $\mu=(4,4,4,2)$ 的连续/离散 sub-FAS**：
+- **sub-FAS 转化形式**：由位置三式显式反解 $u_1=\Delta_2,\;\phi=\arcsin(\Delta_1/\Delta_2),\;\theta=\arctan(\Delta_4/\Delta_5)$（$\Delta_5=\ddot z+g$），二次求导代入姿态方程，以 $q=[x,y,z,\psi]^{\mathrm{T}}$、扩展输入 $\tau=[u_1',u_2,u_3,u_4]^{\mathrm{T}}$（$u_1'=\dot u_1^2+u_1\ddot u_1$）构成**混阶 $\mu=(4,4,4,2)$ 的连续/离散 sub-FAS**：
   $$M(\cdot)\begin{bmatrix}x^{(4)} \\ y^{(4)} \\ z^{(4)} \\ \ddot\psi\end{bmatrix} = f_{1\sim 4}(\cdot) + b\tau, \qquad \det M = \frac{\Delta_5^2+\Delta_4^2}{\Delta_2^2\Delta_3\Delta_5\Delta_6}\neq 0.$$
 - **奇异集 / 可行集**：物理升力与姿态可行集 $\mathcal{Q}=\{q^{(0\sim\mu-1)}\in\mathbb{R}^{14} \mid \ddot z>-g,\; |\psi|<\pi\}$（等价于 $|\theta|<\pi/2,\; |\phi|<\pi/2$）。
 
 #### 路线 B：$SO(3)$ 通道化 HOFA + ADRC（避免欧拉角奇异与冗余子系统）
 - **来源**：`J2026_003`（S4，Aqeel-Ur-Rehman & C. Cai, *Aerospace Science and Technology* 2026, p.2–4）
-- **原始与 HOFA 形式**：采用旋转矩阵 $Q=[q_{ij}]\in SO(3)$，$\ddot p = g_v + \frac{1}{M}Qf_T + \Delta_p$，$\dot Q=Q\Omega_\times$，$I\dot\Omega=-\Omega\times(I\Omega)+\tau+\Delta_\tau$。归一化输入 $u_1=u_T/M,\; u_2=[\tau_1/I_1,\tau_2/I_2]^\top,\; u_3=\tau_3/I_3$：
+- **原始与 HOFA 形式**：采用旋转矩阵 $Q=[q_{ij}]\in SO(3)$，$\ddot p = g_v + \frac{1}{M}Qf_T + \Delta_p$，$\dot Q=Q\Omega_\times$，$I\dot\Omega=-\Omega\times(I\Omega)+\tau+\Delta_\tau$。归一化输入 $u_1=u_T/M,\; u_2=[\tau_1/I_1,\tau_2/I_2]^{\mathrm{T}},\; u_3=\tau_3/I_3$：
   - **高度二阶通道**：$\ddot p_z = -g + q_{33}u_1 + \delta_z$，取 $u_1=\frac{1}{q_{33}}(g-A_z\zeta_z+v_1)$（要求 $q_{33}>0$）；
   - **水平四阶通道**：对 $\ddot p_{xy}=u_1 q_{[13,23]}+\Delta_{xy}$ 求二阶导直接显式出现滚转-俯仰力矩 $u_2$：
     $$p_{xy}^{(4)} = f_{xy}(Q,\Omega,u_1,\dot u_1,\ddot u_1) + u_1 G(Q)u_2 + d_{xy}(t).$$
@@ -130,7 +130,7 @@
 
 ### 3.2 水下双连杆耦合机械臂（二阶 OD-FAS 输出反馈）
 - **来源**：`odfas_2026_part4` Ex. 4.2（Primary / S5，p.24–25）
-- **原始与 OD-FAS 形式**（$q=[q_1,q_2]^\top$，惯量阵 $M(q_2)$ 与姿态依赖水动力阻尼阵 $C(q_2)$ 仅依赖输出 $q_2$）：
+- **原始与 OD-FAS 形式**（$q=[q_1,q_2]^{\mathrm{T}}$，惯量阵 $M(q_2)$ 与姿态依赖水动力阻尼阵 $C(q_2)$ 仅依赖输出 $q_2$）：
   $$M(q_2)\ddot q + C(q_2)\dot q + G(q) = \tau, \qquad y = q,$$
   其中 $M_{11}=J_1+J_2+2m_2L_1L_2\cos q_2,\; M_{12}=M_{21}=J_2+m_2L_1L_2\cos q_2,\; M_{22}=J_2$。在惯量条件 $J_1 J_2>m_2^2L_1^2L_2^2,\; J_1+J_2>2m_2L_1L_2$ 下，$M(q_2)$ 一致正定有界，属于标准二阶 OD-FAS。
 - **FAS 在该背景上的优势 `[E]`**：仅测关节角度 $q$（无需角速度 $\dot q$），利用 $M(q_2),C(q_2)$ 仅依赖输出的结构直接构造降阶输出反馈动态补偿器（Theorem 4.3），避免了传统机器人输出反馈中复杂的非线性全阶观测器与高增益调参。
@@ -138,7 +138,7 @@
 ### 3.3 自由漂浮空间机械臂（FFSM）与双直线电机龙门平台（DLMDGS）
 - **自由漂浮空间机械臂**（`J2024_057`，S4，G. Tian, G. Duan et al., *IEEE TAES* 2024, p.2–3）：由微重力线动量守恒消除基座线速度后，基座姿态与机械臂关节构成自然二阶全驱拉格朗日模型 $H(q)\ddot q + C(q,\dot q)\dot q = \tau + d$。相比一阶状态空间降阶法（易引入病态矩阵并丢失物理惯量含义），直接保留二阶全驱结构结合非线性干扰观测器（NDO）与梯度参数优化，兼顾关节角/力矩约束与低计算复杂度。
 - **双直线电机龙门平台 DLMDGS**（`J2026_035`，S5，S. Jia, J. Qiu, H. Gao et al., *Automatica* 2026, p.2–3）：
-  - **原始与全局任务坐标系（GTCF）二阶全驱形式**（$q=[x,y,\rho]^\top$ 为 $X/Y$ 平移与横梁偏转角，经可逆雅可比 $J$ 映至轮廓坐标 $q_r=[r_c,r_m,\rho]^\top$）：
+  - **原始与全局任务坐标系（GTCF）二阶全驱形式**（$q=[x,y,\rho]^{\mathrm{T}}$ 为 $X/Y$ 平移与横梁偏转角，经可逆雅可比 $J$ 映至轮廓坐标 $q_r=[r_c,r_m,\rho]^{\mathrm{T}}$）：
     $$M_r\ddot q_r + C_r\dot q_r + B_r\dot q_r + A_r S_f(\dot q) + K_r q = T_{mr}u + d_r.$$
   - **FAS 优势 `[E]`**：直接保留二阶物理全驱特性（避免一阶状态空间破坏固有全驱性），配合**固定时间干扰观测器**补偿摩擦与电磁非线性，无需复杂神经网络即实现高速高精轮廓跟踪，且显著放松标准 FAS 对精确模型的依赖。
 
@@ -215,7 +215,7 @@
 - **多向量广义链式系统**（`scis_2025_chained3`，Primary / S5，*SCIS* 2025）：将单标量链式系统拓展到多输入多向量高阶情形（$z^{(n)}=\check f_n+\cdots$），转为 sub-SFS 再等价化为 sub-FAS，实现连续/不连续指数镇定。
 - **不平路面差速轮式移动机器人 WMR**（`J2025_045`，S4，J. Qiang, C. Hua et al., *IEEE TCAS-I* 2025, p.2–3）：
   - **运动学（计入路面俯仰 $\phi_c$ 与滚转 $\gamma_c$ 引起的未知投影因子 $\alpha=\cos\phi_c,\;\beta=\cos\gamma_c/\cos\phi_c$）**：$\dot P_c=S(\theta_c)v_c$；
-  - **直流电机驱动内环二阶全驱模型**：$\ddot v(t)=-\kappa_1 v(t)-\kappa_2\dot v(t)+\kappa_3 u(t)+f(t)$（$v=[v_R,v_L]^\top$，$u=[u_R,u_L]^\top$）；
+  - **直流电机驱动内环二阶全驱模型**：$\ddot v(t)=-\kappa_1 v(t)-\kappa_2\dot v(t)+\kappa_3 u(t)+f(t)$（$v=[v_R,v_L]^{\mathrm{T}}$，$u=[u_R,u_L]^{\mathrm{T}}$）；
   - **FAS 优势 `[E]`**：内环保留二阶全驱速度模型，结合固定时间广义变增益 ESO（VGESO）与实用预定时间（PPT）控制，在路面扰动下使速度跟踪误差在预定时间内收敛至任意设定精度且与初始观测误差无关。
 
 ---

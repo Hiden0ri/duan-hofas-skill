@@ -67,7 +67,7 @@ Source: Zhang and Duan, *Control of Fully Actuated Systems With Perturbed Input 
 
 $$
 \left.x_i^{(m_i)}\right\rvert_{i=1\sim\eta}
-=f(X)+\Delta f(X)+H^\top(X)\vartheta(t)
+=f(X)+\Delta f(X)+H^{\mathrm{T}}(X)\vartheta(t)
 +\bigl(B(X)+\Delta B(X)\bigr)u,
 $$
 

@@ -32,19 +32,23 @@ $$
 x^{(0\sim n)}
 =
 \begin{bmatrix}
-x^\top&\dot x^\top&\cdots&(x^{(n)})^\top
-\end{bmatrix}^\top.
+x^{\mathrm{T}}&\dot x^{\mathrm{T}}&\cdots&(x^{(n)})^{\mathrm{T}}
+\end{bmatrix}^{\mathrm{T}}.
 $$
 
-For parameter matrices,
+> **Transpose & symbol-priority discipline `[E]`**: Duan's raw preprints and published PDFs (*Volume I*, *IEEE TCYB*, *IJSS*, *SCIS*, *JSSC*, *自动化学报*) exclusively use upright roman `^{\mathrm{T}}` (never `\top` or italic `^T`). Duan's canonical symbols in the target model family always hold **highest priority**: if an external or newly added module (switching, observer, Lyapunov function, disturbance, etc.) introduces a colliding letter, preserve Duan's symbol and rename/decorate the external symbol.
+
+For parameter matrices ($r>1$),
 
 $$
 A_{0\sim n}
 =
 \begin{bmatrix}
 A_0&A_1&\cdots&A_n
-\end{bmatrix}.
+\end{bmatrix},
 $$
+
+and for single-input / scalar channels ($r=1$), use the lowercase parameter vector $a_{0\sim n} = [\,a_0\ a_1\ \cdots\ a_n\,]\in\mathbb{R}^{1\times (n+1)}$ (or $a_{0\sim n-1}\in\mathbb{R}^{1\times n}$) `[E: Volume I, Appendix A, pp. 415–418]`.
 
 The associated block companion matrix is
 

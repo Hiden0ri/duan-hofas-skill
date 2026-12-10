@@ -40,8 +40,8 @@
 
 ### PT-2：Lyapunov 导数 + 配方法有界椭球证明（Robust / Adaptive HOFAS）`[E: Part III Theorem 3.5; Part V]`
 1. 代入鲁棒/自适应控制律得含不确定项 $\Delta f$ 与补偿项 $u^*$ 的高阶闭环及状态空间形式。
-2. 引用谱裕度引理：`"Since A_i, i=0,1,\ldots,n-1, satisfy condition (9), there exists a positive definite matrix P(A_{0\sim n-1}) satisfying (10). Then the following Lyapunov function can be chosen: V = \frac{1}{2}(x^{(0\sim n-1)})^\top P x^{(0\sim n-1)}."`（自适应情形加参数误差二次项 $\frac{1}{2\gamma}\tilde\theta^\top\tilde\theta$）。
-3. 求导放缩：`"In view of (10), (12) and (17), we have \dot V \le -\frac{\mu}{2}V + \|P_L^\top x^{(0\sim n-1)}\|\rho(\cdot) - \frac{1}{4\varepsilon}\rho^2(\cdot)\|P_L^\top x^{(0\sim n-1)}\|^2 \le -\frac{\mu}{2}V + \varepsilon"`（调用配方法引理 $a - a^2/(4\varepsilon) \le \varepsilon$）。
+2. 引用谱裕度引理：`"Since A_i, i=0,1,\ldots,n-1, satisfy condition (9), there exists a positive definite matrix P(A_{0\sim n-1}) satisfying (10). Then the following Lyapunov function can be chosen: V = \frac{1}{2}(x^{(0\sim n-1)})^{\mathrm{T}} P x^{(0\sim n-1)}."`（自适应情形加参数误差二次项 $\frac{1}{2\gamma}\tilde\theta^{\mathrm{T}}\tilde\theta$）。
+3. 求导放缩：`"In view of (10), (12) and (17), we have \dot V \le -\frac{\mu}{2}V + \|P_L^{\mathrm{T}} x^{(0\sim n-1)}\|\rho(\cdot) - \frac{1}{4\varepsilon}\rho^2(\cdot)\|P_L^{\mathrm{T}} x^{(0\sim n-1)}\|^2 \le -\frac{\mu}{2}V + \varepsilon"`（调用配方法引理 $a - a^2/(4\varepsilon) \le \varepsilon$）。
 4. 由比较原理或 $\dot V < 0$（椭球外部）导出全局一致最终有界并收敛至椭球集 $\Theta_{\mu,\varepsilon}$。
 
 ### PT-3：sub-FAS 亚镇定与 ROEA 精确刻画证明 `[E: Duan 2023 TCYB, Theorem 1]`
@@ -57,10 +57,10 @@
 
 ### PT-5：高阶反步法五步构造与叠缩证明（High-Order Backstepping）`[E: Part III §4; Volume I §9.2]`
 1. **Preparations**：选取满足 $\operatorname{Re}\lambda_k(\Phi(A_i^{0\sim m_i-1}))\le -\mu/2$ 的矩阵组及 Lyapunov 矩阵 $P_i=[P_{iF}\ P_{iL}]$，定义反单位阵置换矩阵 $\tilde P_i = \mathring{I}P_i$ 及其逆分块，声明 `"all the variables defined above are independent of system (...) and can all be easily obtained beforehand."`
-2. **The First Step**：设 $z_1^{(0\sim m_1-1)}=x_1^{(0\sim m_1-1)}$，引入高阶误差变换 $\tilde P_2 z_2^{(0\sim m_2-1)} = x_2^{(0\sim m_2-1)} - [\alpha_1^\top\ 0]^\top$，设计 $\alpha_1$ 得第一级闭环 $z_1^{(m_1)} + A_1^{0\sim m_1-1}z_1^{(0\sim m_1-1)} = \varphi_1 + w_1$。
-3. **The $k$-th Step**：对 $\alpha_{k-1}$ 仅求 $m_k-1$ 阶导并分离确定项与不确定项 $h_{k-1}+\Delta h_{k-1}$，引入 $\tilde P_{k+1}z_{k+1}^{(0\sim m_{k+1}-1)}$，在 $\alpha_k$ 中加入层间耦合抵消项 $+v_{k-1}$（$v_{k-1}=L_{k-1}^\top P_{k-1,L}z_{k-1}^{(0\sim m_{k-1}-1)}$），得 $z_k^{(m_k)} + A_k^{0\sim m_k-1}z_k^{(0\sim m_k-1)} = \varphi_k + w_k - v_{k-1}$。
+2. **The First Step**：设 $z_1^{(0\sim m_1-1)}=x_1^{(0\sim m_1-1)}$，引入高阶误差变换 $\tilde P_2 z_2^{(0\sim m_2-1)} = x_2^{(0\sim m_2-1)} - [\alpha_1^{\mathrm{T}}\ 0]^{\mathrm{T}}$，设计 $\alpha_1$ 得第一级闭环 $z_1^{(m_1)} + A_1^{0\sim m_1-1}z_1^{(0\sim m_1-1)} = \varphi_1 + w_1$。
+3. **The $k$-th Step**：对 $\alpha_{k-1}$ 仅求 $m_k-1$ 阶导并分离确定项与不确定项 $h_{k-1}+\Delta h_{k-1}$，引入 $\tilde P_{k+1}z_{k+1}^{(0\sim m_{k+1}-1)}$，在 $\alpha_k$ 中加入层间耦合抵消项 $+v_{k-1}$（$v_{k-1}=L_{k-1}^{\mathrm{T}} P_{k-1,L}z_{k-1}^{(0\sim m_{k-1}-1)}$），得 $z_k^{(m_k)} + A_k^{0\sim m_k-1}z_k^{(0\sim m_k-1)} = \varphi_k + w_k - v_{k-1}$。
 4. **The $n$-th Step**：设计实际控制律 $u$（含 $+v_{n-1}$），得末级闭环 $z_n^{(m_n)} + A_n^{0\sim m_n-1}z_n^{(0\sim m_n-1)} = \varphi_n - v_{n-1}$。
-5. **The Conclusion**：取总 Lyapunov 函数 $V = \sum_{i=1}^n (z_i^{(0\sim m_i-1)})^\top P_i z_i^{(0\sim m_i-1)}$，利用恒等式 $(z_i)^\top P_{iL}w_i = (z_{i+1})^\top P_{i+1,L}v_i$ 逐项相消：`"Adding the equations in (...) side by side, and using (...), give \dot V \le -\mu V + n\varepsilon. The above process clearly proves the following result."`（紧接主定理）。
+5. **The Conclusion**：取总 Lyapunov 函数 $V = \sum_{i=1}^n (z_i^{(0\sim m_i-1)})^{\mathrm{T}} P_i z_i^{(0\sim m_i-1)}$，利用恒等式 $(z_i)^{\mathrm{T}} P_{iL}w_i = (z_{i+1})^{\mathrm{T}} P_{i+1,L}v_i$ 逐项相消：`"Adding the equations in (...) side by side, and using (...), give \dot V \le -\mu V + n\varepsilon. The above process clearly proves the following result."`（紧接主定理）。
 
 ### PT-6：双向同胚等价消元与数学归纳法证明 `[E: Part II; Chained Part 1 Theorem 3; Volume I Ch. 7–8]`
 1. 归纳起手句：`"We prove the theorem via the n-step induction. Step 1: ..."` 或 `"We use mathematical induction to prove this result."`
@@ -85,7 +85,7 @@
 2. **闭环稳定性证明**：
    - 定常情形：构造非奇异分块矩阵 $T$ 使 $T A_E T^{-1}$ 为分块上三角矩阵，直接给出 $\operatorname{eig}(A_E) = \operatorname{eig}(\Phi(F_{0\sim 1}))\cup\operatorname{eig}(L)$；
    - 时变/非线性情形：代入 $z = q_2 + L y - e$ 化为单向级联系统 $\dot x^{(0\sim 1)} = \Phi(F_{0\sim 1})x^{(0\sim 1)} + G(\cdot)e,\ \dot e = A_o(t)e$，验证 $G(\cdot)$ 一致有界或次线性增长，调用级联 ISS 定理证得 GUA 稳定；
-   - sub-OD-FAS 情形：将输出轨迹表示为增广初值 $[X_0^\top\ z_0^\top]^\top\in\mathbb{R}^{nr+\nu}$ 的函数刻画增广 RoEA。
+   - sub-OD-FAS 情形：将输出轨迹表示为增广初值 $[X_0^{\mathrm{T}}\ z_0^{\mathrm{T}}]^{\mathrm{T}}\in\mathbb{R}^{nr+\nu}$ 的函数刻画增广 RoEA。
 
 ### PT-11：受约束 UC-FAS 内外可行集与三级级联亚镇定证明 `[E: UC-FAS Part II, §3]`
 1. 总起句 `"The procedure is divided into three natural steps."`；
