@@ -281,3 +281,15 @@ Pass invariants:
 
 - rejects $F_{0\sim 2}$ (which collides with the desired eigenstructure matrix $F$ in $(F, Z, V(Z,F))$ and is restricted to OD-FAS papers where open-loop $A_i(\cdot)$ already occupies $A$) and rejects generic state-space gain $K$;
 - specifies Duan's parametric-design standard `[E]`: lowercase parameter vector $a_{0\sim 2}=[\,a_0\ a_1\ a_2\,]\in\mathbb R^{1\times 3}$ and $\Phi(a_{0\sim 2})$ for scalar $r=1$ (and uppercase $A_{0\sim n-1}\in\mathbb R^{r\times nr}$ for $r>1$).
+
+## T24. Abusive parenthetical stuffing in prose and simulation narratives
+
+Prompt:
+
+> 润色这段中文仿真：在单输入（$r=1$）无公共奇异点（即 $\mathcal F_{\mathrm{ext}}=\mathbb R^2$）算例（结构如图 3 所示）中，考虑 $0$ 型子系统（$b_1=x-0.6$）与电机实测参数（$R=2.19\,\Omega, L=8.1\,\mathrm{mH}$），实现有限次切换（排除 Zeno 行为），偏差为 $3.40\,\mathrm{mrad}$（占初值的 $0.09\%$）。
+
+Pass invariants:
+
+- cites Duan's empirical parenthesis restraint across *AAS 2020 Parts I–III* and *AAAS 2024* `[E]` (prose parentheses outside equation numbers reserved almost exclusively for first-occurrence English acronym expansions);
+- deletes redundant self-evident parenthetical restatements (`（$r=1$）`, `（即 $\mathcal F_{\mathrm{ext}}=\mathbb R^2$）`, `（排除 Zeno 行为）`);
+- unpacks substantive mathematical and physical information (`$b_1=x-0.6$`, plant parameters `$R=2.19\,\Omega, L=8.1\,\mathrm{mH}$`, figure pointer `结构如图 3 所示`, and error ratio `占初值的 $0.09\%$`) out of parentheses into clean, standalone prose clauses/sentences.

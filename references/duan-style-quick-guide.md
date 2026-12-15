@@ -14,7 +14,7 @@ Default review order:
 6. check definitions, assumptions, and problems (separating Duan `[E]` from paper-added `[D]`);
 7. check that every Theorem, Lemma, Proposition, and Corollary states its purpose inside its own statement, and check the six-part theorem structure;
 8. check Duan proof templates (substitution-first, trajectory-feasibility ROEA, `Duan & Zhou 2022` Lemma 4.4 contradiction, `Part III` / `Volume I` high-order backstepping);
-9. check Introduction ~1.5-page scale, three-line tables, Remark boundaries, Example/simulation narration (`"… are shown in Fig. X"`, `"It can be observed that …"`), short figure captions, `matlab/p1ot.m` plot rules, and orphan-word/Overfull layout safety.
+9. check Introduction ~1.5-page scale, three-line tables, Remark boundaries, Example/simulation narration (`"… are shown in Fig. X"`, `"It can be observed that …"`), short figure captions, **strict parenthesis restraint** (first-occurrence acronyms only; no parameters, formulas, figure pointers, examples, or `(r=1)`/`(即 ...)` clutter in parentheses), `matlab/p1ot.m` plot rules, and orphan-word/Overfull layout safety.
 
 ## 1. Symbol quick reference
 
@@ -240,6 +240,7 @@ Never change a source parameter merely to reproduce a desired curve without firs
 | hiding a proposition/corollary's true goal in a Remark | state the exact goal inside the Proposition/Corollary/Lemma/Theorem itself |
 | single-claim proof opening `"We first show that..."` | start directly with `"Let ... By (...), ..."` or `"It follows from (...) that..."` |
 | long multi-sentence figure captions + `"To illustrate ..., Fig. X presents..."` | 2–6 word noun-phrase caption + `"… are shown in Fig. X. It can be observed that …"` |
+| stuffing parameters, equations, examples, figure pointers, or `(r=1)`/`(r\ge 2)`/`(即 ...)` into `（...）` | restrict prose parentheses to first-time acronyms (`[E: AAS 2020, AAAS 2024]`); write parameters, examples, figure pointers, and conditions as normal clauses/sentences |
 | skipping a nontrivial squeeze/continuity step behind `"Clearly"` | keep Duan's connector rhythm while writing out the explicit mathematical inequality |
 
 ## 10. IEEE Transactions opening, Notations, and tables

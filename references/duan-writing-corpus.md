@@ -346,6 +346,7 @@ This yields a contradiction. Thus [原结论]. The proof is finished.
 | 命题只写 `$X_0 \notin \mathcal{R}_i$`，把严格包含留给后面的 `Remark` | 在命题陈述内直接写出 `$X_0 \in \mathcal{R}_{\kappa^*} \setminus \bigcup_i \mathcal{R}_i$`（严格扩大） | 正式结论必须在陈述本身写明目标 |
 | 证明首句写 `"We first show that switching ceases..."`（单结论证明） | 首句直接进入对象与依据：`"Let X_0 \in \mathcal{R}_{\kappa^*}. By Definition 3, ..."` | Duan 65 个证明首句几乎不写空洞预告 |
 | 引图写 `"To illustrate strict enlargement, Fig. 2 presents..."` + 8 行长图题 | 正文写 `"... are shown in Fig. 2. It can be observed that ..."` + 3–6 词短图题 | 对齐 Duan 仿真叙述习惯，避免正文与图题重复 |
+| 滥用括号塞正文与复读：`单输入（r=1）`、`无公共奇异点（即 \mathcal F_{\rm ext}=\mathbb R^{nr}）`、`0 型子系统（b_1=x-0.6）`、`采用实测参数（R=..., L=...）（结构如图 3 所示）` | 正文圆括号严格限用于**术语全篇首次英文全称/缩写**（同一缩写后文不再重复括注）；删去自明复读括号，将子系统函数、物理参数、图号引导、工况条件、举例与误差占比全部拆为正常从句或独立短句 | 对齐《自动化学报》`I–III`（13 页仅 1 处解释括号）与《航空学报》2024 实证习惯 `[E]`，彻底消除 AI 压缩长句腔 |
 
 
 ---
